@@ -200,6 +200,8 @@ body::before {   /* paints the phone's status-bar band in the header color */
 .hero__media {
   position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .55;
 }
+.hero__media--home { object-position: 30% 60%; }   /* Home: keep the shoreline in frame on narrow phones */
+.hero .label--quiet { color: #e8e4e4; }   /* stays readable when a photo sits behind the hero */
 .hero__shade {   /* keeps white text readable on any photo */
   position: absolute; inset: 0;
   background: linear-gradient(180deg, rgba(17,16,16,.25) 0%, rgba(17,16,16,.85) 100%);

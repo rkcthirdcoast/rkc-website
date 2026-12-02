@@ -28,12 +28,16 @@ permalink: /
 {%- set lastResult = (matches | results)[0] -%}
 {%- set latestNews = (collections.news or []) | reverse -%}
 <section class="hero hero--crest">
+  {#- Lake Michigan shoreline behind the headline (decorative, so alt is empty). Photo comes from Club settings. -#}
+  {%- if settings.home_hero_photo %}
+  <img class="hero__media hero__media--home" src="{{ settings.home_hero_photo }}"{% if settings.home_hero_photo_small %} srcset="{{ settings.home_hero_photo_small }} 1000w, {{ settings.home_hero_photo }} 2000w" sizes="100vw"{% endif %} alt="" width="2000" height="1500" fetchpriority="high">
+  {%- endif %}
   <div class="hero__shade"></div>
   <div class="wrap">
     <img class="hero__crest" src="/images/brand/rkc-crest.svg" alt="" width="200" height="300">
     <p class="label label--quiet">Racine · Kenosha · Lake Michigan</p>
     <h1>Soccer on the Third Coast</h1>
-    <p class="hero__sub">Three teams, one home ground in Racine. Summer nights at Pritchard Park, with college players chasing the next level.</p>
+    <p class="hero__sub">Three teams, one home ground in Racine. Summer nights at Pritchard Park, with players chasing the next level.</p>
     {% include "partials/hero-buttons.njk" %}
   </div>
 </section>
