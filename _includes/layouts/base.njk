@@ -18,6 +18,10 @@
 <main id="main"{% if showBottomBar %} class="has-bottom-bar"{% endif %}>
 {{ content | safe }}
 </main>
+{%- if not signupInPage %}
+{%- from "partials/signup.njk" import signupSection with context %}
+{{ signupSection("footer", true) }}
+{%- endif %}
 {% include "partials/footer.njk" %}
 {% if showBottomBar %}
 <nav class="bottom-bar" aria-label="Matchday">

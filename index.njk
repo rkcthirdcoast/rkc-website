@@ -20,9 +20,11 @@ schema:
       postalCode: "53406"
       addressCountry: US
 permalink: /
+signupInPage: true
 ---
 {%- from "partials/match.njk" import matchCard -%}
 {%- from "partials/news-card.njk" import newsCard -%}
+{%- from "partials/signup.njk" import signupSection with context -%}
 {%- set inSeason = settings.season_mode == "in_season" -%}
 {%- set nextMatch = (matches | upcoming)[0] -%}
 {%- set lastResult = (matches | results)[0] -%}
@@ -75,6 +77,8 @@ permalink: /
 </section>
 
 {% if not inSeason %}{{ matchBlock | safe }}{% endif %}
+
+{{ signupSection("home") }}
 
 <section class="section section--ink" aria-labelledby="why-h">
   <div class="wrap">
