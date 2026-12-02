@@ -291,6 +291,16 @@ singletons:
         default: offseason
         hint: Offseason the day after the last home match. In season the day the fixture list is entered.
       - { name: season_label, label: Current season label, widget: string, hint: 'e.g. "2027 season"' }
+      - name: home_hero_photo
+        label: Home page top photo
+        widget: image
+        required: false
+        hint: Background behind "Soccer on the Third Coast". A wide landscape photo (lake, shoreline, stadium at dusk). It's darkened automatically so the text stays readable. Leave blank for plain black.
+      - name: home_hero_photo_small
+        label: Home page top photo, phone size (optional)
+        widget: image
+        required: false
+        hint: The same photo about 1000 pixels wide, so phones load less. Leave blank to use the main photo everywhere.
       - name: offseason_photo
         label: Offseason home page photo
         widget: image
