@@ -367,6 +367,17 @@ singletons:
             pattern: ['^https://', 'Must be a full link starting with https://']
             hint: Optional. If blank, Buy Tickets jumps to the list of home matches, each with its own link.
           - { name: season_ticket_price, label: Season ticket ($), widget: number, value_type: float, required: false }
+          - name: season_ticket_sale_price
+            label: Season ticket sale price ($)
+            widget: number
+            value_type: float
+            required: false
+            hint: Optional. Shown with the regular price beside it. Clear it when the sale ends.
+          - name: season_ticket_sale_label
+            label: Sale name
+            widget: string
+            required: false
+            hint: e.g. "Christmas sale". Shown above the price while a sale price is set.
           - name: season_ticket_link
             label: Season ticket link (vivenu)
             widget: string

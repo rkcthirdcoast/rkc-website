@@ -12,3 +12,10 @@ home_hero_photo: /images/uploads/home-hero-lake-2000.webp
 home_hero_photo_small: /images/uploads/home-hero-lake-1000.webp
 offseason_photo: /images/uploads/offseason-team.webp
 offseason_photo_alt: "RKC Third Coast men's players and coaches lined up arm in arm with a young fan in an RKC jersey, in evening sun after a match"
+season_label: "2027 season"
+tickets:
+  season_ticket_price: 60
+  season_ticket_sale_price: 45
+  season_ticket_sale_label: Christmas sale
+  season_ticket_link: https://rkc-third-coast-vzu6.vivenushop.com/event/2027-rkc-third-coast-season-ticket-all-usl2-uslw-a9ut7b
+  season_tickets_on_sale: true
