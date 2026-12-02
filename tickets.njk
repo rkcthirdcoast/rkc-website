@@ -32,7 +32,14 @@ showBottomBar: false
     <article class="match{% if not inSeason %} match--next{% endif %}">
       <h2 class="match__when">Season ticket</h2>
       {#- Season ticket covers MWPL home matches: confirmed by Tim, 2026-10-23. -#}
-      <p>{% if t.season_ticket_price %}${{ t.season_ticket_price }} gets you into every RKC home match this season, across all three teams.{% else %}One ticket for every RKC home match this season, across all three teams.{% endif %}</p>
+      {%- if t.season_ticket_sale_price and t.season_ticket_price %}
+      <p class="label label--red">{{ t.season_ticket_sale_label or "Sale price" }}</p>
+      <p><strong>${{ t.season_ticket_sale_price }}</strong> (regular ${{ t.season_ticket_price }}). One ticket gets you into every RKC home match {% if settings.season_label %}in the {{ settings.season_label }}{% else %}this season{% endif %}: men's, women's and MWPL.</p>
+      {%- elif t.season_ticket_price %}
+      <p><strong>${{ t.season_ticket_price }}</strong> gets you into every RKC home match {% if settings.season_label %}in the {{ settings.season_label }}{% else %}this season{% endif %}: men's, women's and MWPL.</p>
+      {%- else %}
+      <p>One ticket for every RKC home match {% if settings.season_label %}in the {{ settings.season_label }}{% else %}this season{% endif %}: men's, women's and MWPL.</p>
+      {%- endif %}
       {%- if t.season_tickets_on_sale and t.season_ticket_link %}
       <div class="btn-row"><a class="btn btn--primary" href="{{ t.season_ticket_link }}">Get Season Tickets</a></div>
       {%- elif t.season_ticket_message %}
