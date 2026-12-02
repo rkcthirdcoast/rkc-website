@@ -4,8 +4,10 @@ title: Matches
 seoTitle: "Match Schedule · RKC Third Coast FC"
 description: "Fixtures and results for RKC's USL League Two, USL W League and Midwest Premier League teams."
 permalink: /matches/
+signupInPage: true
 ---
 {%- from "partials/match.njk" import fixtureRow -%}
+{%- from "partials/signup.njk" import signupSection with context -%}
 {%- set coming = matches | upcoming -%}
 {%- set played = matches | results -%}
 <section class="section">
@@ -28,7 +30,7 @@ permalink: /matches/
     {%- endif %}
     <div class="fixture-list" id="fixtures">
       {%- if not coming.length %}
-      <p class="match__venue">We post the schedule here as soon as the leagues release it. Follow <a href="{{ site.instagram }}">@rkcthirdcoast</a> to hear first.</p>
+      <p class="match__venue">We post the schedule here as soon as the leagues release it. <a href="#updates">Sign up for email</a> to hear first.</p>
       {%- endif %}
       {#- Upcoming first, soonest first. Then results, newest first. -#}
       {%- for m in coming %}{{ fixtureRow(m) }}{% endfor %}
@@ -36,6 +38,7 @@ permalink: /matches/
     </div>
   </div>
 </section>
+{{ signupSection("matches") }}
 <section class="section section--mist" aria-label="Home matches">
   <div class="wrap stack">
     <p>Home matches are at Pritchard Park in Racine.</p>

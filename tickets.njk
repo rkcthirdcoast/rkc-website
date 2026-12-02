@@ -4,9 +4,10 @@ title: Tickets
 description: Single, season and group tickets for RKC home matches at Pritchard Park in Racine.
 permalink: /tickets/
 showBottomBar: false
+signupInPage: true
 ---
 {%- from "partials/match.njk" import fixtureRow -%}
-{%- from "partials/form.njk" import siteForm with context -%}
+{%- from "partials/signup.njk" import signupSection with context -%}
 {%- set t = settings.tickets or {} -%}
 {%- set inSeason = settings.season_mode == "in_season" -%}
 {%- set homeGames = matches | upcoming | homeOnly -%}
@@ -49,7 +50,7 @@ showBottomBar: false
     {%- else %}
     <article class="match match--next">
       <h2 class="match__when">Season tickets</h2>
-      <p class="match__venue">{{ t.season_ticket_message or "Season tickets go on sale before the season. Join the list below to hear first." }}</p>
+      <p class="match__venue">{{ t.season_ticket_message or "Season tickets go on sale before the season. Sign up below to hear first." }}</p>
     </article>
     {%- endif %}
     <article class="match">
@@ -60,21 +61,8 @@ showBottomBar: false
   </div>
 </section>
 
-{#- Before season tickets go on sale: collect names for first access. Saved to the "Ticket list" tab of the forms Sheet. -#}
-{%- if not (t.season_tickets_on_sale or inSeason) %}
-<section class="section" id="ticket-list" aria-labelledby="list-h">
-  <div class="wrap stack split">
-    <div class="stack">
-      <h2 id="list-h">Get first access to season tickets</h2>
-      <p class="prose">Leave your name and email. We'll write once when season tickets go on sale, before we post it anywhere else.</p>
-    </div>
-    {% call siteForm("ticket-list", "Put Me on the List") %}
-      <div class="field"><label for="t-name">Name</label><input id="t-name" name="name" autocomplete="name" required></div>
-      <div class="field"><label for="t-email">Email</label><input id="t-email" name="email" type="email" inputmode="email" autocomplete="email" required></div>
-    {% endcall %}
-  </div>
-</section>
-{%- endif %}
+{#- Email list: before season tickets go on sale this is how fans hear first. -#}
+{{ signupSection("tickets") }}
 
 {%- if homeGames.length %}
 <section class="section" id="home-matches" aria-labelledby="home-h">

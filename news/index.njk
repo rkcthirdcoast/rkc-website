@@ -3,8 +3,10 @@ layout: layouts/base.njk
 title: News
 description: Match reports, signings and club updates from RKC Third Coast FC.
 permalink: /news/
+signupInPage: true
 ---
 {%- from "partials/news-card.njk" import newsCard -%}
+{%- from "partials/signup.njk" import signupSection with context -%}
 {%- set posts = (collections.news or []) | reverse -%}
 <section class="section">
   <div class="wrap">
@@ -29,3 +31,4 @@ permalink: /news/
     {%- endif %}
   </div>
 </section>
+{{ signupSection("news", true) }}
