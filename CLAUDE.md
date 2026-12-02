@@ -37,6 +37,15 @@ Where the two disagree, the scope doc wins. Where this file and the brief disagr
 - Headings (H1–H6) never end with a period. A period inside a heading is fine ("Three teams. One club").
 - One H1 per page. Alt text on every meaningful image.
 
+## Security rules
+
+- Pages load files only from this site. Anything from another website (a map, video, widget, font, analytics) must be added to the Content-Security-Policy in `_headers` in the same pull request, or the browser blocks it. Ask Tim before adding any outside service.
+- No inline `<script>` blocks or `onclick=` handlers; all script goes in `site.js`.
+- Any outside script (like the Sveltia CMS script in `admin/index.html`) is pinned to an exact version with an `integrity` hash. Update both together.
+- News posts are Markdown only. Raw HTML in a post is shown as text, never run.
+- Links typed in the editor must start with `https://` (or `/` for pages on this site). Keep that `pattern` on every new link field in `admin/config.yml`.
+- Never commit secrets (API keys, tokens, passwords). The repo is public.
+
 ## Content rules
 
 - **Never type changing facts into page code**: dates, kickoff times, opponents, scores, ticket prices and links, sponsor names and logos, roster names, season year. These live in the content types (Match, News post, Player, Partner, Staff, Club settings). If asked to hard-code one, put it in the content type instead.
@@ -67,6 +76,7 @@ index.njk ...      one .njk per page: index, matches, club, tickets, visit, part
 teams/             team.njk builds /teams/usl2/, /teams/uslw/, /teams/mwpl/ from _data/teams.js; index.njk is /teams/
 news/index.njk     /news/ list; posts themselves live in content/news/
 _redirects         old Duda URLs -> new pages (301). Add every URL from the Duda export before cutover
+_headers           security headers, including the Content-Security-Policy (what pages may load)
 admin/             site editor (Sveltia CMS): index.html + config.yml. Content types and fields live in config.yml
 content/           what interns edit: matches/, news/, players/, partners/, staff/, settings.yml. Never hand-edit facts into pages
 images/brand/      approved club logos as SVG (rkc-crest.svg = full-color crest, from RKC Badge 1.ai). Never edit; replace from the source file
