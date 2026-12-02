@@ -9,6 +9,8 @@ backend:
   branch: main
   # Cloudflare Worker that handles GitHub login (sveltia-cms-auth).
   base_url: https://sveltia-cms-auth.tim-d45.workers.dev
+  # The repo is public, so editors only need a token for public repos, not their private ones.
+  auth_scope: public_repo
 
 # Every save is a draft pull request. Nothing reaches main until Tim (or Wayne) approves it.
 publish_mode: editorial_workflow
@@ -308,6 +310,7 @@ singletons:
         label: Header banner link
         widget: string
         required: false
+        pattern: ['^(https://|/)', 'Must be a full link starting with https:// or a page on this site starting with /']
       - name: contact_email
         label: Club email (shown on Contact and Privacy)
         widget: string

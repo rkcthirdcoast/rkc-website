@@ -9,9 +9,16 @@ export default function (eleventyConfig) {
   }
 
   // Copied to the site as-is
-  for (const p of ["rkc.css", "site.js", "fonts", "images", "admin", "style-sample.html", "_redirects"]) {
+  for (const p of ["rkc.css", "site.js", "fonts", "images", "admin", "style-sample.html", "_redirects", "_headers"]) {
     eleventyConfig.addPassthroughCopy(p);
   }
+
+  // News posts are Markdown written in the editor. Raw HTML in a post (scripts, iframes, forms) is
+  // shown as text, never run as code.
+  eleventyConfig.amendLibrary("md", (md) => md.set({ html: false }));
+
+  // Structured data (JSON-LD) inside <script>: escape "<" so a value can never close the tag
+  eleventyConfig.addFilter("jsonLd", (obj) => JSON.stringify(obj).replace(/</g, "\\u003c"));
 
   // Formatting: every date shows in Central time, whatever the build server's clock
   eleventyConfig.addFilter("chicago", chicago);

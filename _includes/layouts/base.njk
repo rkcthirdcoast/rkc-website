@@ -9,7 +9,7 @@
 {% if description %}<meta name="description" content="{{ description }}">{% endif %}
 {% if site.prelaunch or noindex %}<meta name="robots" content="noindex">{% endif %}
 <link rel="stylesheet" href="/rkc.css">
-{% if schema %}<script type="application/ld+json">{{ schema | dump | safe }}</script>{% endif %}
+{% if schema %}<script type="application/ld+json">{{ schema | jsonLd | safe }}</script>{% endif %}
 <script src="/site.js" defer></script>
 </head>
 <body>
