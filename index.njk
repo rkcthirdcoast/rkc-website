@@ -96,7 +96,7 @@ signupInPage: true
 <section class="section" aria-labelledby="matchday-h">
   <div class="wrap stack">
     <h2 id="matchday-h">A summer night out that won't empty your wallet</h2>
-    <p class="prose">{% if settings.tickets.adult_price %}Tickets from ${{ settings.tickets.adult_price }}.{% if settings.tickets.youth_price %} Kids under 12 for ${{ settings.tickets.youth_price }}.{% endif %} {% endif %}Food trucks, music, a fan area for kids, and players signing autographs after the final whistle.</p>
+    <p class="prose">{% if settings.tickets.adult_price %}Tickets from ${{ settings.tickets.adult_price }}.{% if settings.tickets.youth_price %} Kids under 12 for ${{ settings.tickets.youth_price }}.{% endif %}{% if settings.tickets.free_under_age %} Under {{ settings.tickets.free_under_age }} free.{% endif %} {% endif %}Food trucks, music, a fan area for kids, and players signing autographs after the final whistle.</p>
     <div class="btn-row"><a class="btn btn--secondary" href="/visit/">Plan Your Visit</a></div>
   </div>
 </section>

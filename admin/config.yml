@@ -360,6 +360,7 @@ singletons:
         fields:
           - { name: adult_price, label: "Single match: adult ($)", widget: number, value_type: float, required: false }
           - { name: youth_price, label: "Single match: kids under 12 ($)", widget: number, value_type: float, required: false }
+          - { name: free_under_age, label: "Free for kids under (age)", widget: number, value_type: int, required: false, hint: "e.g. 5 shows \"Kids under 5 get in free\". Blank hides it." }
           - name: single_match_link
             label: Single match tickets link (vivenu)
             widget: string
