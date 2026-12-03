@@ -53,6 +53,16 @@ signupInPage: true
       <p class="match__venue">{{ t.season_ticket_message or "Season tickets go on sale before the season. Sign up below to hear first." }}</p>
     </article>
     {%- endif %}
+    {%- if t.family_pack_on_sale and t.family_pack_link %}
+    <article class="match{% if not inSeason %} match--next{% endif %}">
+      <h2 class="match__when">{{ t.family_pack_name or "Family four-pack" }}</h2>
+      {%- if t.family_pack_label %}
+      <p class="label label--red">{{ t.family_pack_label }}</p>
+      {%- endif %}
+      <p>{% if t.family_pack_price %}<strong>${{ t.family_pack_price }}</strong>{% if t.family_pack_regular_price %} (regular ${{ t.family_pack_regular_price }}){% endif %} for{% else %}Tickets for{% endif %} 2 adults and 2 kids at any single RKC home match: men's, women's or MWPL.</p>
+      <div class="btn-row"><a class="btn btn--primary" href="{{ t.family_pack_link }}">Get the Family Four-Pack</a></div>
+    </article>
+    {%- endif %}
     <article class="match">
       <h2 class="match__when">Groups of 10 or more</h2>
       <p>Bring your team, your company or a birthday crew. Groups get a discount and can add a matchday moment: walking out with the players, working as ball kids, a halftime shout-out, or a team photo after the match.</p>

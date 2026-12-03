@@ -389,6 +389,34 @@ singletons:
             widget: string
             required: false
             hint: Shown in the offseason, e.g. "Season tickets go on sale in March."
+          - name: family_pack_name
+            label: Family four-pack name
+            widget: string
+            required: false
+            default: Family Funday four-pack
+            hint: Heading on the Tickets page card.
+          - { name: family_pack_price, label: "Family four-pack price ($)", widget: number, value_type: float, required: false, hint: "2 adults and 2 kids, any single home match." }
+          - name: family_pack_regular_price
+            label: Family four-pack regular price ($)
+            widget: number
+            value_type: float
+            required: false
+            hint: Optional. Fill in during a sale to show the regular price beside the sale price.
+          - name: family_pack_label
+            label: Family four-pack sale name
+            widget: string
+            required: false
+            hint: e.g. "Christmas sale". Leave blank when there's no sale.
+          - name: family_pack_link
+            label: Family four-pack link (vivenu)
+            widget: string
+            required: false
+            pattern: ['^https://', 'Must be a full link starting with https://']
+          - name: family_pack_on_sale
+            label: Family four-pack on sale now
+            widget: boolean
+            default: false
+            hint: Shows the card on Tickets and a button on the home page. Turn off when the sale ends.
       - name: press
         label: Press page
         widget: object
