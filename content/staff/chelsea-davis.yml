@@ -1,0 +1,24 @@
+name: "Chelsea Davis"
+role: Head Coach and Women's Sporting Director
+team: uslw
+order: 1
+photo: /images/uploads/chelsea-davis.webp
+photo_small: true
+bio: |-
+  Chelsea Davis is back for 2027. She coaches RKC Third Coast's USL W League team and is the club's Women's Sporting Director.
+
+  She played NCAA Division I soccer at Houston and Fresno State and was part of three WAC championship teams. She then played for Bollstanäs SK in Sweden's Division 1, starting every match while also serving as player-coach.
+
+  She has coached at Fresno State, the University of San Francisco, the University of Sydney's U20s and Marquette, and was head coach at Palomar and at Pacific University in Oregon. Today she is head women's coach at Carthage College in Kenosha. She also scouts U13 and U14 players in the Central region for the U.S. Youth National Teams and holds a U.S. Soccer National B License.
+quotes:
+  - text: "I'm excited to return for year two at RKC. The energy, buy-in, and commitment our players brought last season set an important standard, and we're ready to build on it. RKC is about creating an environment where players are invested, standards are high, and everyone is pushing toward a shared vision. We've laid the groundwork, and now it's about taking the next step, competing with purpose, and continuing to build something that represents this program and community."
+    by: "Chelsea Davis"
+career:
+  - { years: "2004–08", title: "Houston and Fresno State", detail: "NCAA Division I. Three WAC championships" }
+  - { years: "2012", title: "Bollstanäs SK (Sweden)", detail: "Started every match as player-coach" }
+  - { years: "2013", title: "Sydney and Fresno State", detail: "Head coach, University of Sydney U20s. Assistant, Fresno State" }
+  - { years: "2014–16", title: "SF Youth Soccer and SF Glens", detail: "Competitive programs. Girls' technical director" }
+  - { years: "2016–20", title: "USF and San Diego Surf", detail: "NCAA Division I assistant. Elite youth coach" }
+  - { years: "2021–23", title: "Palomar and Pacific", detail: "Head coach at Palomar, then Pacific University (Oregon)" }
+  - { years: "2024–25", title: "Marquette and Carthage", detail: "Recruiting coordinator, then head coach in Kenosha" }
+  - { years: "2026–27", title: "RKC Third Coast", detail: "USL W League head coach. Women's Sporting Director" }

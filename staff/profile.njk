@@ -54,7 +54,10 @@ eleventyComputed:
       {%- endfor %}
     </dl>
     {%- if person.team != "front_office" %}
-    <div class="btn-row section__foot"><a class="btn btn--secondary" href="/teams/{{ person.team }}/">View the Team</a></div>
+    <div class="btn-row section__foot">
+      <a class="btn btn--primary" href="/play/#{{ 'women' if person.team == 'uslw' else 'men' }}">Fill In the Interest Form</a>
+      <a class="btn btn--secondary" href="/teams/{{ person.team }}/">View the Team</a>
+    </div>
     {%- endif %}
   </div>
 </section>
