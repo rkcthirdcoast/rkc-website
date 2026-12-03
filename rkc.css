@@ -360,6 +360,15 @@ div.player__photo, div.news-card__img { border: 1px solid var(--line); }   /* em
 .choice { display: flex; align-items: center; gap: var(--s3); min-height: var(--tap); font-size: var(--fs-md); cursor: pointer; }
 .choice input { flex: none; width: 1.25rem; height: 1.25rem; margin: 0; accent-color: var(--ink); }
 .choice input:focus-visible { outline: 3px solid rgba(162,30,35,.25); outline-offset: 2px; }
+.choices--inline { grid-template-columns: repeat(auto-fit, minmax(9.5rem, max-content)); column-gap: var(--s5); }   /* short option lists sit in a row */
+.choices--inline .choice { min-height: 44px; }
+.field-pair { display: grid; gap: var(--s4); }   /* two short fields side by side from tablet up */
+
+/* Email sign-up band (partials/signup.njk): kept compact so it doesn't outweigh the page */
+.section--signup { padding-block: var(--s6); }
+.section--signup h2 { font-size: var(--fs-xl); }
+.section--signup .prose { font-size: var(--fs-sm); }
+.section--signup .form { gap: var(--s4); max-width: 40rem; }
 
 /* Embedded donation form (Zeffy, Get Involved only) */
 .donate-frame { width: 100%; min-height: 640px; border: 0; border-radius: var(--radius); background: var(--paper); }
@@ -407,6 +416,8 @@ div.player__photo, div.news-card__img { border: 1px solid var(--line); }   /* em
 @media (min-width: 48em) {
   :root { --gutter: 32px; }
   .btn-row { display: flex; flex-wrap: wrap; }
+  .field-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .section--signup { padding-block: var(--s7); }
   .grid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .partner-row { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); column-gap: var(--s6); }   /* logo left, text right */

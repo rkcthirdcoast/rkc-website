@@ -6,16 +6,18 @@
 -#}
 {%- from "partials/form.njk" import siteForm with context -%}
 {% macro signupSection(prefix, mist) %}
-<section class="section{% if mist %} section--mist{% endif %}" id="updates" aria-labelledby="{{ prefix }}-updates-h">
+<section class="section section--signup{% if mist %} section--mist{% endif %}" id="updates" aria-labelledby="{{ prefix }}-updates-h">
   <div class="wrap stack split">
     <div class="stack">
       <h2 id="{{ prefix }}-updates-h">Get RKC news by email</h2>
       <p class="prose">The schedule, ticket sales and matchday news, a few emails a season. You'll hear about ticket sales before we post them anywhere else.</p>
     </div>
     {% call siteForm("updates", "Sign Me Up", prefix + "-updates-form") %}
+      <div class="field-pair">
       <div class="field"><label for="{{ prefix }}-u-name">Name</label><input id="{{ prefix }}-u-name" name="name" autocomplete="name" required></div>
       <div class="field"><label for="{{ prefix }}-u-email">Email</label><input id="{{ prefix }}-u-email" name="email" type="email" inputmode="email" autocomplete="email" required></div>
-      <fieldset class="choices"><legend>I'm interested in (optional)</legend>
+      </div>
+      <fieldset class="choices choices--inline"><legend>I'm interested in (optional)</legend>
         {%- for opt in ["Season tickets", "Group tickets", "Volunteering"] %}
         <label class="choice"><input type="checkbox" name="interests" value="{{ opt }}">{{ opt }}</label>
         {%- endfor %}
