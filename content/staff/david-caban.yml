@@ -9,7 +9,7 @@ bio: |-
 
   At Kenosha Tremper he was the Gatorade Wisconsin Boys Soccer Player of the Year. He played four seasons at the University of Wisconsin, making 75 appearances and 66 starts, and was part of the Badgers' 2013 NCAA Tournament team.
 
-  In 2016 he earned his first senior cap for Puerto Rico, against the United States. He played professionally in Sweden with Ånge IF and IFK Åmål, then in Australia. Before joining RKC, he was head coach of River Light FC in USL League Two in 2025.
+  In 2016 he earned his first senior cap for Puerto Rico, against the United States. He signed his first professional contract with Ånge IF in Sweden later that year, moved to IFK Åmål in 2017, and played for Beaumaris SC in Australia in 2018. Before joining RKC, he was head coach of River Light FC in USL League Two in 2025.
 quotes:
   - text: "I couldn't be happier to lead RKC in 2027. …come full circle and coach some of the best college players in the country in my own backyard."
     by: "David Cabán"
@@ -18,7 +18,9 @@ quotes:
 career:
   - { years: "2009–10", title: "Kenosha Tremper", detail: "Gatorade Wisconsin Boys Soccer Player of the Year" }
   - { years: "2011–14", title: "Wisconsin Badgers", detail: "75 appearances, 66 starts. 2013 NCAA Tournament team" }
-  - { years: "2016", title: "Puerto Rico", detail: "First senior cap, against the United States" }
-  - { years: "2016–18", title: "Sweden and Australia", detail: "Pro with Ånge IF and IFK Åmål, then Australia" }
+  - { years: "2016", title: "Puerto Rico", detail: "First senior cap, against the United States. Three caps in 2016" }
+  - { years: "2016", title: "Ånge IF (Sweden)", detail: "First professional contract" }
+  - { years: "2017", title: "IFK Åmål (Sweden)" }
+  - { years: "2018", title: "Beaumaris SC (Australia)" }
   - { years: "2025", title: "River Light FC", detail: "USL League Two head coach" }
   - { years: "2027", title: "RKC Third Coast", detail: "USL League Two head coach. Home: Pritchard Park" }
