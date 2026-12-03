@@ -1,11 +1,46 @@
-# Old Duda URLs -> new pages (301). From the Website Brief.
-# Before cutover: add every URL from Duda's page export and 12 months of Search Console.
-/third-coast-community  /club/            301
-/mission                /club/            301
-/game_day               /visit/           301
-/schedule               /matches/         301
-/usl2                   /teams/usl2/      301
-/player-profiles        /teams/usl2/      301
-/camps-and-clinics      /get-involved/    301
-/sponsors               /partners/        301
-/blank                  /                 301
+# Old Duda URLs -> new pages (301). From the Website Brief, the Duda sitemap and the Duda
+# editor's page list (2026-12-02).
+# Duda pages whose path matches a new page (/club, /teams, /tickets, /play) need no line:
+# the host adds the trailing slash itself.
+# Before cutover: add any extra URLs from 12 months of Search Console.
+
+# About
+/third-coast-community          /club/            301
+/copy-of-third-coast-community  /club/            301
+/mission                        /club/            301
+/home                           /                 301
+/blank                          /                 301
+
+# Teams and matches
+/usl2                           /teams/usl2/      301
+/uslw                           /teams/uslw/      301
+/player-profiles                /teams/usl2/      301
+/roster-test                    /teams/           301
+/schedule                       /matches/         301
+/match-highlights               /matches/         301
+
+# Matchday
+/game_day                       /visit/           301
+/families                       /visit/           301
+/pritchard-park-stadium         /visit/           301
+/sunday_funday                  /tickets/         301
+
+# Get involved
+/sponsors                       /partners/        301
+/internships                    /get-involved/    301
+/volunteer-02                   /get-involved/    301
+/camps-and-clinics              /get-involved/    301
+
+# Academy pages: no youth programs at launch, so these go to the club page
+/academy-1                      /club/            301
+/academy-2                      /club/            301
+/academy-w                      /club/            301
+
+# News, newsletter, podcast
+/podcasts                       /news/            301
+/newsletter                     /#updates         301
+/blog                           /news/            301
+/blog/*                         /news/            301
+
+# Shop (same store the footer links to)
+/shop-rkc-merchandise           https://rkcthirdcoast.myshopify.com/  301
