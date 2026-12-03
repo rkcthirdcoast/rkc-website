@@ -22,7 +22,7 @@ export default {
   // RKC Website Forms Sheet (one tab per form) and emails tim@rkcthirdcoast.com. Who gets emailed is set in the script.
   forms: { endpoint: "https://script.google.com/macros/s/AKfycbyYRhHqpj6pzcblFCPOsvLbq1SeQyawPmLgEdFnmbS60CscP8vomvgfkGrnD6gtKwgSzg/exec" },
   // Until launch, ask search engines not to index the preview addresses.
-  prelaunch: true,
+  prelaunch: false,
   nav: [
     { label: "Matches", url: "/matches/" },
     { label: "Teams", url: "/teams/" },

@@ -44,3 +44,19 @@
 
 # Shop (same store the footer links to)
 /shop-rkc-merchandise           https://rkcthirdcoast.myshopify.com/  301
+# Rest of the Duda sitemap (pulled 2026-12-02)
+/uslw                          /teams/uslw/      301
+/roster-test                   /teams/           301
+/copy-of-third-coast-community /club/            301
+/pritchard-park-stadium        /visit/           301
+/families                      /visit/           301
+/sunday_funday                 /visit/           301
+/internships                   /get-involved/    301
+/volunteer-02                  /get-involved/    301
+/match-highlights              /news/            301
+/podcasts                      /news/            301
+/newsletter                    /#updates         301
+/academy-1                     /                 301
+/academy-2                     /                 301
+/academy-w                     /                 301
+/shop-rkc-merchandise          https://rkcthirdcoast.myshopify.com/  301
