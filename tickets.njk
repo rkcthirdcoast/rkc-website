@@ -18,9 +18,8 @@ signupInPage: true
   </div>
 </section>
 
-<section class="section section--mist" aria-label="Ticket options">
-  {#- Four cards (family pack on) sit 2 by 2 on desktop; three sit in one row. -#}
-  <div class="wrap grid {{ 'grid--2' if (t.family_pack_on_sale and t.family_pack_link) else 'grid--3' }}">
+{#- Single match and family four-pack swap places: in season single match comes first; in the offseason the family four-pack takes that spot (Tim, 2026-12-03). -#}
+{%- macro singleMatch() %}
     {%- if inSeason or t.adult_price or t.youth_price %}
     <article class="match">
       <h2 class="match__when">Single match</h2>
@@ -32,6 +31,23 @@ signupInPage: true
       {%- endif %}
     </article>
     {%- endif %}
+{%- endmacro %}
+{%- macro familyPack() %}
+    {%- if t.family_pack_on_sale and t.family_pack_link %}
+    <article class="match{% if not inSeason %} match--next{% endif %}">
+      <h2 class="match__when">{{ t.family_pack_name or "Family four-pack" }}</h2>
+      {%- if t.family_pack_label %}
+      <p class="label label--red">{{ t.family_pack_label }}</p>
+      {%- endif %}
+      <p>{% if t.family_pack_price %}<strong>${{ t.family_pack_price }}</strong>{% if t.family_pack_regular_price %} (regular ${{ t.family_pack_regular_price }}){% endif %} for{% else %}Tickets for{% endif %} 2 adults and 2 kids at any single RKC home match: men's, women's or MWPL.</p>
+      <div class="btn-row"><a class="btn btn--primary" href="{{ t.family_pack_link }}">Get the Family Four-Pack</a></div>
+    </article>
+    {%- endif %}
+{%- endmacro %}
+<section class="section section--mist" aria-label="Ticket options">
+  {#- Four cards (family pack on) sit 2 by 2 on desktop; three sit in one row. -#}
+  <div class="wrap grid {{ 'grid--2' if (t.family_pack_on_sale and t.family_pack_link) else 'grid--3' }}">
+    {%- if inSeason %}{{ singleMatch() }}{% else %}{{ familyPack() }}{% endif %}
     {%- if t.season_tickets_on_sale or inSeason %}
     <article class="match{% if not inSeason %} match--next{% endif %}">
       <h2 class="match__when">Season ticket</h2>
@@ -56,16 +72,7 @@ signupInPage: true
       <p class="match__venue">{{ t.season_ticket_message or "Season tickets go on sale before the season. Sign up below to hear first." }}</p>
     </article>
     {%- endif %}
-    {%- if t.family_pack_on_sale and t.family_pack_link %}
-    <article class="match{% if not inSeason %} match--next{% endif %}">
-      <h2 class="match__when">{{ t.family_pack_name or "Family four-pack" }}</h2>
-      {%- if t.family_pack_label %}
-      <p class="label label--red">{{ t.family_pack_label }}</p>
-      {%- endif %}
-      <p>{% if t.family_pack_price %}<strong>${{ t.family_pack_price }}</strong>{% if t.family_pack_regular_price %} (regular ${{ t.family_pack_regular_price }}){% endif %} for{% else %}Tickets for{% endif %} 2 adults and 2 kids at any single RKC home match: men's, women's or MWPL.</p>
-      <div class="btn-row"><a class="btn btn--primary" href="{{ t.family_pack_link }}">Get the Family Four-Pack</a></div>
-    </article>
-    {%- endif %}
+    {%- if inSeason %}{{ familyPack() }}{% else %}{{ singleMatch() }}{% endif %}
     <article class="match">
       <h2 class="match__when">Groups of 10 or more</h2>
       <p>Bring your team, your company or a birthday crew. The bigger the group, the bigger the discount, and every group can add a matchday moment: walking out with the players, working as ball kids, a halftime shout-out, or a team photo after the match.</p>
