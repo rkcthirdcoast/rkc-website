@@ -296,6 +296,13 @@ body::before {   /* paints the phone's status-bar band in the header color */
 .team-card__logo--lg { height: 80px; }   /* round badges, so they match the rectangular logos */
 
 /* ---------- Pillars ---------- */
+/* Feature video: a vertical interview with text beside it on wider screens (Tim, 2026-12-03). Plays only when tapped. */
+.video-feature { display: grid; gap: var(--s5); align-items: center; }
+.video-feature__media { display: block; width: 100%; max-width: 320px; aspect-ratio: 9 / 16; background: var(--ink); border-radius: var(--radius); }
+/* Small thumbnail link, e.g. the home page link to a video */
+.thumb-link { display: flex; align-items: center; gap: var(--s3); min-height: 44px; font-weight: 600; font-size: var(--fs-sm); color: var(--ink); text-decoration: none; }
+.thumb-link img { flex: none; width: 64px; height: 64px; object-fit: cover; border-radius: var(--radius); }
+.thumb-link:hover { color: var(--red); }
 .pillar { display: grid; gap: var(--s2); padding-top: var(--s4); border-top: 2px solid var(--ink); }
 .section--ink .pillar { border-top-color: var(--paper); }
 .pillar h3 { font-size: var(--fs-lg); }
@@ -427,6 +434,7 @@ div.player__photo, div.news-card__img { border: 1px solid var(--line); }   /* em
   .fixture { grid-template-columns: 11rem 1fr auto; align-items: center; }
   .fixture__date { grid-column: auto; }
   .facts > div { grid-template-columns: 13rem 1fr; gap: var(--s4); }
+  .video-feature { grid-template-columns: 320px minmax(0, 1fr); column-gap: var(--s7); }
   .hero .wrap { padding-block: var(--s9) var(--s8); }
   .site-footer .wrap { grid-template-columns: 2fr 1fr 1fr; }
   .footer-legal { grid-column: 1 / -1; }
