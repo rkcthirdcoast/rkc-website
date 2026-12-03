@@ -307,6 +307,20 @@ singletons:
     label: Club settings
     file: /content/settings.yml
     fields:
+      - name: featured_video
+        label: Featured video (Teams page and home page link)
+        widget: object
+        required: false
+        collapsed: true
+        hint: A short vertical interview. Shows on /teams/ with a small thumbnail link on the home page. Clear the video file to hide both.
+        fields:
+          - { name: file, label: Video file (MP4, under 5 MB), widget: file, required: false }
+          - { name: poster, label: Still image shown before play, widget: image, required: false, hint: No text in the image. }
+          - { name: thumbnail, label: Small square thumbnail for the home page, widget: image, required: false }
+          - { name: heading, label: Heading, widget: string, required: false }
+          - { name: player, label: Who is speaking, widget: string, required: false }
+          - { name: caption, label: Short description, widget: text, required: false }
+          - { name: captions, label: Captions file (.vtt), widget: file, required: false, hint: Optional. Export from Descript as WebVTT. }
       - name: season_mode
         label: Season mode
         widget: select

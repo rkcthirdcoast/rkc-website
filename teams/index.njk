@@ -19,6 +19,30 @@ permalink: /teams/
     </div>
   </div>
 </section>
+{%- set fv = settings.featured_video -%}
+{%- if fv and fv.file %}
+<section class="section" aria-labelledby="pro-video-h" id="pro-video">
+  <div class="wrap video-feature">
+    <video class="video-feature__media" controls playsinline preload="none"{% if fv.poster %} poster="{{ fv.poster }}"{% endif %} aria-label="Video: {{ fv.player or fv.heading }}">
+      <source src="{{ fv.file }}" type="video/mp4">
+      {%- if fv.captions %}
+      <track kind="captions" src="{{ fv.captions }}" srclang="en" label="English" default>
+      {%- endif %}
+    </video>
+    <div class="stack">
+      <p class="label label--red">Alumni</p>
+      <h2 id="pro-video-h">{{ fv.heading or "From RKC to the pros" }}</h2>
+      {% if fv.caption %}<p class="prose">{{ fv.caption }}</p>{% endif %}
+      {%- set proCount = (players | alumniList).length %}
+      {% if proCount and fv.player %}<p class="prose">{{ fv.player }} is one of {{ proCount }} RKC alumni who have signed pro contracts.</p>{% endif %}
+      <div class="btn-row">
+        <a class="btn btn--primary" href="/play/">Player Interest Form</a>
+        <a class="btn btn--secondary" href="/club/#pathway-h">See All Alumni</a>
+      </div>
+    </div>
+  </div>
+</section>
+{%- endif %}
 <section class="section section--mist" aria-labelledby="play-h">
   <div class="wrap stack">
     <h2 id="play-h">Want to play here?</h2>
