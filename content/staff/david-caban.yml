@@ -1,0 +1,23 @@
+name: "David Cabán"
+role: Head Coach
+team: usl2
+order: 1
+hometown: "Kenosha, Wisconsin"
+bio: |-
+  David Cabán is RKC Third Coast's USL League Two head coach for the 2027 season. He grew up in Kenosha and has moved back there to live.
+
+  At Kenosha Tremper he was the Gatorade Wisconsin Boys Soccer Player of the Year. He played four seasons at the University of Wisconsin, making 75 appearances and 66 starts, and was part of the Badgers' 2013 NCAA Tournament team.
+
+  In 2016 he earned his first senior cap for Puerto Rico, against the United States. He played professionally in Sweden with Ånge IF and IFK Åmål, then in Australia. Before joining RKC, he was head coach of River Light FC in USL League Two in 2025.
+quotes:
+  - text: "I couldn't be happier to lead RKC in 2027. …come full circle and coach some of the best college players in the country in my own backyard."
+    by: "David Cabán"
+  - text: "We are very excited to have David join us for our fifth season. David shares the same value and vision we have here at Third Coast. Being from Kenosha and coming back to live in Kenosha, further connects us to the community and our mission to grow the game and provide opportunities at the highest levels for players, coaches, and staff to advance their careers."
+    by: "Wayne Howard"
+career:
+  - { years: "2009–10", title: "Kenosha Tremper", detail: "Gatorade Wisconsin Boys Soccer Player of the Year" }
+  - { years: "2011–14", title: "Wisconsin Badgers", detail: "75 appearances, 66 starts. 2013 NCAA Tournament team" }
+  - { years: "2016", title: "Puerto Rico", detail: "First senior cap, against the United States" }
+  - { years: "2016–18", title: "Sweden and Australia", detail: "Pro with Ånge IF and IFK Åmål, then Australia" }
+  - { years: "2025", title: "River Light FC", detail: "USL League Two head coach" }
+  - { years: "2027", title: "RKC Third Coast", detail: "USL League Two head coach. Home: Pritchard Park" }

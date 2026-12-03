@@ -90,7 +90,7 @@ permalink: /club/
       {%- for s in staff %}
       <div class="player">
         {% if s.photo %}<img class="player__photo" src="{{ s.photo }}" alt="{{ s.name }}" loading="lazy">{% else %}<div class="player__photo"></div>{% endif %}
-        <p class="player__name">{{ s.name }}</p>
+        <p class="player__name">{% if s.bio %}<a href="/staff/{{ s.slug }}/">{{ s.name }}</a>{% else %}{{ s.name }}{% endif %}</p>
         <p class="player__meta">{{ s.role }}{% if s.team != "front_office" %}<br>{{ s.team | teamLabel }}{% endif %}</p>
       </div>
       {%- endfor %}

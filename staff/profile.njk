@@ -1,0 +1,61 @@
+---
+layout: layouts/base.njk
+pagination:
+  data: staff
+  size: 1
+  alias: person
+  before: function(list) { return list.filter((s) => s.bio); }
+permalink: "/staff/{{ person.slug }}/"
+eleventyComputed:
+  title: "{{ person.name }}"
+  description: "{{ person.name }}, {{ person.role }}{% if person.team != 'front_office' %} ({{ person.team | teamLabel }}){% endif %} at RKC Third Coast FC."
+---
+{#- One profile page per Staff entry that has a Bio: /staff/<file-name>/. Fields come from the Staff content type. -#}
+<section class="hero">
+  <div class="hero__shade"></div>
+  <div class="wrap">
+    <p class="label label--quiet">{% if person.team == "front_office" %}Front office{% else %}{{ person.team | teamLabel }}{% endif %}</p>
+    <h1>{{ person.name }}</h1>
+    <p class="hero__sub">{{ person.role }}{% if person.hometown %} · {{ person.hometown }}{% endif %}</p>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap{% if person.photo %} split{% endif %}">
+    {% if person.photo %}<img class="player__photo" src="{{ person.photo }}" alt="{{ person.name }}">{% endif %}
+    <div class="prose">
+      {%- for para in person.bio.split("\n\n") %}
+      <p>{{ para | trim }}</p>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+{%- if person.quotes and person.quotes.length %}
+<section class="section section--mist" aria-labelledby="quotes-h">
+  <div class="wrap">
+    <div class="section__head"><h2 id="quotes-h">In their words</h2></div>
+    <div class="prose">
+      {%- for q in person.quotes %}
+      <div class="stack">
+        <p>“{{ q.text }}”</p>
+        <p class="label label--quiet">{{ q.by }}</p>
+      </div>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+{%- endif %}
+{%- if person.career and person.career.length %}
+<section class="section" aria-labelledby="career-h">
+  <div class="wrap">
+    <div class="section__head"><h2 id="career-h">Career</h2></div>
+    <dl class="facts">
+      {%- for c in person.career %}
+      <div><dt>{{ c.years }}</dt><dd><strong>{{ c.title }}</strong>{% if c.detail %}<br>{{ c.detail }}{% endif %}</dd></div>
+      {%- endfor %}
+    </dl>
+    {%- if person.team != "front_office" %}
+    <div class="btn-row section__foot"><a class="btn btn--secondary" href="/teams/{{ person.team }}/">View the Team</a></div>
+    {%- endif %}
+  </div>
+</section>
+{%- endif %}

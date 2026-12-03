@@ -275,6 +275,30 @@ collections:
         required: false
         hint: Alt text is added automatically from the person's name.
       - { name: order, label: Display order, widget: number, value_type: int, required: false, hint: Lower numbers show first within the group. }
+      - { name: hometown, label: Hometown, widget: string, required: false }
+      - name: bio
+        label: Bio
+        widget: text
+        required: false
+        hint: Plain text. Leave a blank line between paragraphs. Filling this in gives the person their own page at /staff/<name>/, linked from the Club and team pages.
+      - name: quotes
+        label: Quotes
+        widget: list
+        required: false
+        summary: "{{fields.by}}"
+        fields:
+          - { name: text, label: Quote, widget: text, hint: No quotation marks; the page adds them. }
+          - { name: by, label: Said by, widget: string }
+      - name: career
+        label: Career
+        widget: list
+        required: false
+        hint: Oldest first.
+        summary: "{{fields.years}} · {{fields.title}}"
+        fields:
+          - { name: years, label: Years, widget: string, hint: 'e.g. "2011–14"' }
+          - { name: title, label: Team or club, widget: string }
+          - { name: detail, label: Detail, widget: string, required: false }
 
 # ---------------------------------------------------------------- Club settings
 singletons:
