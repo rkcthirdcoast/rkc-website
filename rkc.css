@@ -309,6 +309,7 @@ body::before {   /* paints the phone's status-bar band in the header color */
   aspect-ratio: 4 / 5; width: 100%; max-width: 100%; object-fit: cover;
   background: var(--mist); border-radius: var(--radius);
 }
+.player__photo--profile { width: 75%; }   /* Staff profile pages: headshot at 75% of its column (Tim, 2026-12-03) */
 div.player__photo, div.news-card__img { border: 1px solid var(--line); }   /* empty placeholder until a photo is added */
 .player__name { font-weight: 700; font-size: var(--fs-md); line-height: 1.2; }
 .player__num { color: var(--red); }

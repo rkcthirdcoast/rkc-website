@@ -21,7 +21,7 @@ eleventyComputed:
 </section>
 <section class="section">
   <div class="wrap{% if person.photo %} split{% endif %}">
-    {% if person.photo %}<img class="player__photo" src="{{ person.photo }}" alt="{{ person.name }}">{% endif %}
+    {% if person.photo %}<img class="player__photo player__photo--profile" src="{{ person.photo }}" alt="{{ person.name }}">{% endif %}
     <div class="prose">
       {%- for para in person.bio.split("\n\n") %}
       <p>{{ para | trim }}</p>
