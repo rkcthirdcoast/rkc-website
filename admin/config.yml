@@ -274,6 +274,7 @@ collections:
         widget: image
         required: false
         hint: Alt text is added automatically from the person's name.
+      - { name: photo_small, label: Smaller photo on profile page, widget: boolean, default: false, required: false, hint: Shows the headshot 25% smaller on this person's /staff/ page. Use for tightly cropped photos. }
       - { name: order, label: Display order, widget: number, value_type: int, required: false, hint: Lower numbers show first within the group. }
       - { name: hometown, label: Hometown, widget: string, required: false }
       - name: bio
