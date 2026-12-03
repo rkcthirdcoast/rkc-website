@@ -193,10 +193,10 @@ collections:
       - { name: active, label: Active this season, widget: boolean, default: true }
       - { name: alumni, label: Show as alumni on the Club page, widget: boolean, default: false }
       - name: current_club
-        label: Current club (alumni)
+        label: Pro club (alumni)
         widget: string
         required: false
-        hint: Alumni only. Where the player plays now.
+        hint: Alumni only. Most recent pro club, with league or country, e.g. "FC Naples (USL League One)". Shown as "Pro:" on the Club page.
 
   # ---------------------------------------------------------------- Partners
   - name: partners

@@ -85,7 +85,7 @@ signupInPage: true
     <div class="section__head"><h2 id="why-h">Why RKC</h2></div>
     <div class="grid grid--3">
       {#- Alumni leagues match the Press boilerplate: confirmed by Tim, 2026-12-02. -#}
-      <div class="pillar"><h3>The pathway</h3><p>College players spend their summer here competing for a shot at the next level. RKC alumni have gone on to contracts in MLS, MLS NEXT Pro and USL League One.</p></div>
+      <div class="pillar"><h3>The pathway</h3><p>College players spend their summer here competing for a shot at the next level. {% set proCount = (players | alumniList).length %}<a href="/club/#pathway-h">{% if proCount %}{{ proCount }} RKC alumni{% else %}RKC alumni{% endif %}</a> have gone on to contracts in MLS, MLS NEXT Pro and USL League One.</p></div>
       <div class="pillar"><h3>The community</h3><p>Clubs at this level don't run on big budgets. They run on volunteers, interns, local businesses and fans who keep showing up.</p></div>
       <div class="pillar"><h3>The lake</h3><p>Lake Michigan defines this region, so looking after it is part of the job. We run monthly cleanups at Eichelman Park in Kenosha, and Lake Fact Friday keeps the lake in front of fans year-round.</p></div>
     </div>

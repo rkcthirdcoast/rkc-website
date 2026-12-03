@@ -34,6 +34,10 @@ showBottomBar: false
   <div class="wrap stack">
     <h1>Play for RKC</h1>
     <p class="prose">We're looking for college and high-level amateur players who want a serious summer: real training, real matches, and staff who hold you to a professional standard. Fill in the form for your program and the coaches will reach out if there's a fit. A form doesn't guarantee a tryout.</p>
+    {%- set proCount = (players | alumniList).length %}
+    {%- if proCount %}
+    <p class="prose">{{ proCount }} RKC alumni have signed pro contracts. <a class="link-arrow" href="/club/#pathway-h">See Where They Play</a></p>
+    {%- endif %}
   </div>
 </section>
 <section class="section section--mist" id="men" aria-labelledby="men-h">

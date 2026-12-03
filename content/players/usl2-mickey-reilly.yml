@@ -1,0 +1,9 @@
+team: usl2
+name: "Mickey Reilly"
+position: Midfielder
+seasons:
+  - "2023"
+  - "2024"
+active: false
+alumni: true
+current_club: "Portland Hearts of Pine (USL League One)"

@@ -59,7 +59,10 @@ export default function (eleventyConfig) {
       "<p>" + esc(para.trim()).replace(/\[([^\]]+)\]\((https:\/\/[^\s)]+)\)/g, '<a href="$2">$1</a>') + "</p>").join("\n");
   });
   eleventyConfig.addFilter("activeWithLogo", (list) => (list || []).filter((p) => p.active !== false && p.logo));
-  eleventyConfig.addFilter("alumniList", (list) => (list || []).filter((p) => p.alumni));
+  // Alumni: earliest RKC season first, then by name (Tim, 2026-12-03: matches the "15 and counting" graphic)
+  eleventyConfig.addFilter("alumniList", (list) => (list || []).filter((p) => p.alumni).sort((a, b) =>
+    String((a.seasons || [])[0] || "9999").localeCompare(String((b.seasons || [])[0] || "9999")) ||
+    String(a.name).localeCompare(String(b.name))));
   // "Sample City SC" -> "SCS": stand-in badge when an opponent has no logo
   eleventyConfig.addFilter("initials", (name) =>
     String(name || "").split(/\s+/).filter(Boolean).slice(0, 3).map((w) => w[0]).join("").toUpperCase());

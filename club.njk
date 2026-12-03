@@ -48,16 +48,17 @@ permalink: /club/
     <div class="section__head">
       <div class="prose">
         <h2 id="pathway-h">The pathway</h2>
-        <p>Each summer, college players from Wisconsin and across the country come here for serious training and real matches. Some of them go pro.</p>
+        <p>Each summer, college players from Wisconsin and across the country come here for serious training and real matches. Some of them go pro.{% if alumni.length %} So far, {{ alumni.length }} RKC alumni have signed pro contracts.{% endif %}</p>
       </div>
     </div>
     {%- if alumni.length %}
     <div class="roster">
       {%- for p in alumni %}
       <div class="player">
-        {% if p.headshot %}<img class="player__photo" src="{{ p.headshot }}" alt="{{ p.name }}" loading="lazy">{% else %}<div class="player__photo"></div>{% endif %}
+        {#- No headshots yet (Tim, 2026-12-03): names only. A photo shows once one is added in the editor. -#}
+        {% if p.headshot %}<img class="player__photo" src="{{ p.headshot }}" alt="{{ p.name }}" loading="lazy">{% endif %}
         <p class="player__name">{{ p.name }}</p>
-        <p class="player__meta">{% if p.seasons and p.seasons.length %}RKC {{ p.seasons | join(", ") }}{% endif %}{% if p.current_club %}<br>Now: {{ p.current_club }}{% endif %}</p>
+        <p class="player__meta">{% if p.seasons and p.seasons.length %}RKC {{ p.seasons | join(", ") }}{% endif %}{% if p.current_club %}<br>Pro: {{ p.current_club }}{% endif %}</p>
       </div>
       {%- endfor %}
     </div>
