@@ -24,3 +24,8 @@ tickets:
   family_pack_label: Christmas sale
   family_pack_link: https://rkc-third-coast-vzu6.vivenushop.com/event/2026-rkc-third-coast-family-four-pack-copy-xtjo4l
   family_pack_on_sale: true
+  group_discounts:
+    - { min: 10, max: 24, percent: 10 }
+    - { min: 25, max: 49, percent: 25 }
+    - { min: 50, max: 99, percent: 35 }
+    - { min: 100, percent: 50 }

@@ -417,6 +417,16 @@ singletons:
             widget: boolean
             default: false
             hint: Shows the card on Tickets and a button on the home page. Turn off when the sale ends.
+          - name: group_discounts
+            label: Group discounts
+            widget: list
+            required: false
+            hint: One row per step, smallest group first. Leave "Up to" blank on the last step (e.g. 100+).
+            summary: "{{fields.min}}–{{fields.max}} tickets: {{fields.percent}}% off"
+            fields:
+              - { name: min, label: "From (tickets)", widget: number, value_type: int }
+              - { name: max, label: "Up to (tickets)", widget: number, value_type: int, required: false }
+              - { name: percent, label: "Discount (%)", widget: number, value_type: int }
       - name: press
         label: Press page
         widget: object

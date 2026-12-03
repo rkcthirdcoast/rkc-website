@@ -65,7 +65,14 @@ signupInPage: true
     {%- endif %}
     <article class="match">
       <h2 class="match__when">Groups of 10 or more</h2>
-      <p>Bring your team, your company or a birthday crew. Groups get a discount and can add a matchday moment: walking out with the players, working as ball kids, a halftime shout-out, or a team photo after the match.</p>
+      <p>Bring your team, your company or a birthday crew. The bigger the group, the bigger the discount, and every group can add a matchday moment: walking out with the players, working as ball kids, a halftime shout-out, or a team photo after the match.</p>
+      {%- if t.group_discounts and t.group_discounts.length %}
+      <dl class="facts">
+        {%- for d in t.group_discounts %}
+        <div><dt>{{ d.min }}{% if d.max %}–{{ d.max }}{% else %}+{% endif %} tickets</dt><dd><strong>{{ d.percent }}% off</strong></dd></div>
+        {%- endfor %}
+      </dl>
+      {%- endif %}
       <div class="btn-row"><a class="btn btn--secondary" href="/contact/?topic=groups">Request Group Tickets</a></div>
     </article>
   </div>
