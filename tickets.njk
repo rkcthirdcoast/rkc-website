@@ -19,14 +19,17 @@ signupInPage: true
 </section>
 
 <section class="section section--mist" aria-label="Ticket options">
-  <div class="wrap grid grid--3">
-    {%- if inSeason %}
+  {#- Four cards (family pack on) sit 2 by 2 on desktop; three sit in one row. -#}
+  <div class="wrap grid {{ 'grid--2' if (t.family_pack_on_sale and t.family_pack_link) else 'grid--3' }}">
+    {%- if inSeason or t.adult_price or t.youth_price %}
     <article class="match">
       <h2 class="match__when">Single match</h2>
       {%- if t.adult_price or t.youth_price %}
-      <p>{% if t.adult_price %}Adults ${{ t.adult_price }}{% endif %}{% if t.adult_price and t.youth_price %}, {% endif %}{% if t.youth_price %}kids under 12 ${{ t.youth_price }}{% endif %}.</p>
+      <p>{% if t.adult_price %}Adults <strong>${{ t.adult_price }}</strong>{% endif %}{% if t.adult_price and t.youth_price %}, {% endif %}{% if t.youth_price %}kids under 12 <strong>${{ t.youth_price }}</strong>{% endif %}.{% if t.free_under_age %} Kids under {{ t.free_under_age }} get in free.{% endif %}</p>
       {%- endif %}
+      {%- if t.single_match_link or homeGames.length %}
       <div class="btn-row"><a class="btn btn--primary" href="{{ t.single_match_link or '#home-matches' }}">Buy Tickets</a></div>
+      {%- endif %}
     </article>
     {%- endif %}
     {%- if t.season_tickets_on_sale or inSeason %}
@@ -88,8 +91,8 @@ signupInPage: true
     <div class="stack"><h2 id="faq-h">Questions</h2></div>
     <div class="faq">
       <details open><summary>Where is it?</summary><div>{{ site.stadium.name }}, {{ site.stadium.street }}, {{ site.stadium.city }}. Full directions are on the <a href="/visit/">Visit page</a>.</div></details>
-      {#- Toddlers free: confirmed by Tim, 2026-10-23. Brief VERIFY still open: rain policy and refunds stay off until confirmed. -#}
-      <details><summary>Do kids need a ticket?</summary><div>Kids under 12 need a youth ticket. Toddlers get in free.</div></details>
+      {#- Free age from Club settings (Tim, 2026-12-03: under 5 free). Brief VERIFY still open: rain policy. -#}
+      <details><summary>Do kids need a ticket?</summary><div>Kids under 12 need a youth ticket.{% if t.free_under_age %} Kids under {{ t.free_under_age }} get in free.{% else %} Toddlers get in free.{% endif %}</div></details>
     </div>
   </div>
 </section>

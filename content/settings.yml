@@ -14,6 +14,9 @@ offseason_photo: /images/uploads/offseason-team.webp
 offseason_photo_alt: "RKC Third Coast men's players and coaches lined up arm in arm with a young fan in an RKC jersey, in evening sun after a match"
 season_label: "2027 season"
 tickets:
+  adult_price: 10
+  youth_price: 6
+  free_under_age: 5
   season_ticket_price: 60
   season_ticket_sale_price: 45
   season_ticket_sale_label: Christmas sale
