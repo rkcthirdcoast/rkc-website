@@ -11,7 +11,8 @@
   "volunteer": "Thanks for signing up. We'll send you the volunteer schedule.",
   "contact": "Thanks. Your message is in and we'll get back to you.",
   "ticket-list": "You're on the list. We'll email you when season tickets go on sale.",
-  "updates": "Thanks, you're signed up. Watch your inbox for the schedule and ticket news."
+  "updates": "Thanks, you're signed up. Watch your inbox for the schedule and ticket news.",
+  "host-family": "Thanks for raising your hand. We'll be in touch before the season with next steps, including meeting your player before move-in."
 } -%}
 {%- set thanks = thanksBy[name] -%}
 <form class="form" id="{{ id or (name + '-form') }}" method="post" action="{{ site.forms.endpoint or '#' }}" data-form="{{ name }}"{% if thanks %} data-thanks="{{ thanks }}"{% endif %}{% if not live %} data-offline{% endif %}>
