@@ -9,4 +9,5 @@ export default () =>
     tickets: {},
     press: {},
     rosters: {},
+    host_family: {},
   });

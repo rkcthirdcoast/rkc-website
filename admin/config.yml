@@ -372,6 +372,26 @@ singletons:
         required: false
         pattern: ['^https://', 'Must be a full link starting with https://']
         hint: The embed link for the donation form, from Zeffy. Leave blank to hide the form.
+      - name: host_family
+        label: Host families
+        widget: object
+        required: false
+        collapsed: true
+        hint: Shown on /host/, the host family interest page.
+        fields:
+          - { name: when, label: When players need housing, widget: string, required: false, hint: 'Finishes the sentence "need a place to live from ...", e.g. "May through July"' }
+          - name: perks
+            label: What hosts get
+            widget: list
+            required: false
+            field: { name: perk, label: Perk, widget: string }
+            hint: One line each, e.g. "Season tickets for everyone in your household". Leave empty to hide the list.
+          - name: contact_email
+            label: Questions email (optional)
+            widget: string
+            required: false
+            pattern: ['^[^@\s]+@[^@\s]+\.[^@\s]+$', 'Enter a full email address']
+            hint: Leave blank to send questions to the Contact form only.
       - name: rosters
         label: League roster links
         widget: object

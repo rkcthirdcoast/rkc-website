@@ -54,6 +54,7 @@ Where the two disagree, the scope doc wins. Where this file and the brief disagr
 - No mention of youth programs or a youth academy at launch.
 - Don't call the MWPL team a reserve or second team.
 - Player interest forms live at `/play`: one form for men (USL League Two and MWPL), one for women (USL W League).
+- The host family interest form lives at `/host` (form name `host-family`, Sheet tab "Host families"). Get Involved links to it.
 - Copy follows the club voice: plain, direct, local, specific. No hype words, no "not X, it's Y" constructions.
 
 ## File layout
@@ -72,7 +73,7 @@ _includes/         layouts/ (base, news-post) and partials/ (header, footer, mat
 _data/             loaders that read content/ (matches, players, partners, staff, settings) plus site.js constants
 lib/               shared helpers: YAML reader, team labels, Central-time date formats
 components.njk     /components/: shared components with placeholder data, for approval; noindex
-index.njk ...      one .njk per page: index, matches, club, tickets, visit, partners, get-involved, contact, play, press, privacy, 404
+index.njk ...      one .njk per page: index, matches, club, tickets, visit, partners, get-involved, host, contact, play, press, privacy, 404
 teams/             team.njk builds /teams/usl2/, /teams/uslw/, /teams/mwpl/ from _data/teams.js; index.njk is /teams/
 news/index.njk     /news/ list; posts themselves live in content/news/
 _redirects         old Duda URLs -> new pages (301). Add every URL from the Duda export before cutover

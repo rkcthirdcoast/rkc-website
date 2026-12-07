@@ -1,0 +1,133 @@
+---
+layout: layouts/base.njk
+title: Host an RKC Player
+description: Host an RKC Third Coast FC player in Racine or Kenosha for the summer season. Tell us about your home.
+permalink: /host/
+showBottomBar: false
+---
+{%- from "partials/form.njk" import siteForm with context -%}
+{#- Host family interest form. Saved to the "Host families" tab of the RKC Website Forms Sheet.
+    Questions follow Tim's Summer 2027 Google Form (Nov 13), plus meals, background check and players per room
+    from other USL League Two clubs' host programs. Field names become Sheet columns: keep them stable.
+    When, perks and the questions email live in Club settings > Host families. -#}
+{%- set hf = settings.host_family or {} -%}
+{%- set when = hf.when or "May through July" -%}
+<section class="section">
+  <div class="wrap stack">
+    <h1>Host an RKC player</h1>
+    <div class="prose">
+      <p>Every summer RKC brings college players from across the country to Racine and Kenosha to play for the club. Most of them need a place to live from {{ when }}{% if settings.season_label %} in the {{ settings.season_label }}{% endif %}. A host family gives one of them a bedroom and a home base between training and matches.</p>
+      <p>Filling in the form doesn't commit you to hosting. It tells us about your home so we can follow up before the season.</p>
+    </div>
+    <div class="btn-row"><a class="btn btn--primary" href="#host-form">Fill In the Host Form</a></div>
+  </div>
+</section>
+
+<section class="section section--mist" aria-labelledby="why-h">
+  <div class="wrap stack">
+    <div class="prose">
+      <h2 id="why-h">Why families host</h2>
+      <p><strong>You get the season up close.</strong> You know the player wearing the number, you hear how training went over dinner, and you're the people they look for in the stands after the final whistle.</p>
+      <p><strong>You help a young player a long way from home.</strong> Our players are college students spending the summer far from their own families. Having an adult around to ask about a doctor, a summer job or a decent haircut makes a bigger difference than it sounds.</p>
+      <p><strong>Your kids get a role model.</strong> A college athlete who trains hard, shows up on time and has a few minutes for a backyard kickaround is a good person for a kid to look up to. If your kids play, they'll have someone to ask for tips.</p>
+      <p><strong>It keeps going after the summer.</strong> When the season ends, you have a player you'll follow wherever they go next. It's the kind of summer your family will still be talking about years from now.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="needs-h">
+  <div class="wrap stack">
+    <div class="prose">
+      <h2 id="needs-h">What a player needs</h2>
+      <ul>
+        <li>A bedroom with a bed and room for their things. Two players can share a room if each has their own bed.</li>
+        <li>Use of a bathroom, the washer and dryer, and Wi-Fi.</li>
+      </ul>
+      <p>Rides to training and shared meals help, but neither is required. You tell us what works for your house.</p>
+      {%- if hf.perks and hf.perks.length %}
+      <h2 id="perks-h">What hosts get</h2>
+      <ul>
+        {%- for perk in hf.perks %}
+        <li>{{ perk }}</li>
+        {%- endfor %}
+      </ul>
+      {%- endif %}
+    </div>
+  </div>
+</section>
+
+<section class="section section--mist" aria-labelledby="how-h">
+  <div class="wrap stack">
+    <div class="prose">
+      <h2 id="how-h">How it works</h2>
+      {#- Home visit and background check for every adult confirmed by Tim, 2026-12-06. -#}
+      <ol>
+        <li>Fill in the form below.</li>
+        <li>We call you to talk it through and set up a short visit to your home.</li>
+        <li>Each adult who lives in the home does a background check.</li>
+        <li>You meet your player before move-in.</li>
+      </ol>
+      <p>Questions first? <a href="/contact/">Send us a message</a>{% if hf.contact_email %} or email <a href="mailto:{{ hf.contact_email }}">{{ hf.contact_email }}</a>{% endif %}.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="host-form" aria-labelledby="form-h">
+  <div class="wrap split">
+    <div class="stack">
+      <h2 id="form-h">Tell us about your home</h2>
+      <p class="match__venue">Takes about five minutes. Goes to the club staff who place players.</p>
+    </div>
+    {% call siteForm("host-family", "Send Host Form") %}
+      <div class="field"><label for="h-name">Your name</label><input id="h-name" name="name" autocomplete="name" required></div>
+      <div class="field"><label for="h-email">Email</label><input id="h-email" name="email" type="email" inputmode="email" autocomplete="email" required></div>
+      <div class="field"><label for="h-phone">Phone</label><input id="h-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required></div>
+      <div class="field"><label for="h-area">Town and neighborhood</label><input id="h-area" name="area" placeholder="For example: Racine, near Pritchard Park" required></div>
+      <div class="field"><label for="h-household">Who lives in your home? (optional)</label><textarea id="h-household" name="household" placeholder="Adults, and kids with their ages"></textarea></div>
+      <fieldset class="choices"><legend>Where would the player sleep?</legend>
+        {%- for opt in ["A private bedroom for one player", "A room two players could share, each with their own bed", "Something else (tell us below)"] %}
+        <label class="choice"><input type="radio" name="bedroom" value="{{ opt }}" required>{{ opt }}</label>
+        {%- endfor %}
+      </fieldset>
+      <fieldset class="choices"><legend>Bathroom (optional)</legend>
+        {%- for opt in ["Private for the player", "Shared with the household"] %}
+        <label class="choice"><input type="radio" name="bathroom" value="{{ opt }}">{{ opt }}</label>
+        {%- endfor %}
+      </fieldset>
+      <fieldset class="choices choices--inline" data-require-one><legend>When can you host?</legend>
+        {%- for opt in ["May", "June", "July", "The full season"] %}
+        <label class="choice"><input type="checkbox" name="host_months" value="{{ opt }}">{{ opt }}</label>
+        {%- endfor %}
+      </fieldset>
+      <fieldset class="choices"><legend>Which team would you like to host for? (optional)</legend>
+        {%- for opt in ["Men (USL League Two)", "Women (USL W League)", "MWPL", "No preference"] %}
+        <label class="choice"><input type="checkbox" name="host_team" value="{{ opt }}">{{ opt }}</label>
+        {%- endfor %}
+      </fieldset>
+      <div class="field"><label for="h-pets">Pets in the home (optional)</label><input id="h-pets" name="pets" placeholder="For example: one dog, two cats, or none"></div>
+      <fieldset class="choices choices--inline"><legend>Does anyone smoke in the home? (optional)</legend>
+        {%- for opt in ["No", "Yes"] %}
+        <label class="choice"><input type="radio" name="smoking" value="{{ opt }}">{{ opt }}</label>
+        {%- endfor %}
+      </fieldset>
+      <fieldset class="choices"><legend>Meals (optional)</legend>
+        {%- for opt in ["Happy to share family meals", "Kitchen use, player buys their own food", "Not sure yet"] %}
+        <label class="choice"><input type="radio" name="meals" value="{{ opt }}">{{ opt }}</label>
+        {%- endfor %}
+      </fieldset>
+      <fieldset class="choices"><legend>Could you help with rides to training now and then? (optional)</legend>
+        {%- for opt in ["Happy to help", "Sometimes", "Can't, and that's fine"] %}
+        <label class="choice"><input type="radio" name="rides" value="{{ opt }}">{{ opt }}</label>
+        {%- endfor %}
+      </fieldset>
+      <fieldset class="choices"><legend>Would every adult in the home be OK with a background check? (optional)</legend>
+        {%- for opt in ["Yes", "I have questions about it"] %}
+        <label class="choice"><input type="radio" name="background_check" value="{{ opt }}">{{ opt }}</label>
+        {%- endfor %}
+      </fieldset>
+      <div class="field"><label for="h-notes">Allergies, house rules or anything else we should know (optional)</label><textarea id="h-notes" name="notes"></textarea></div>
+      <div class="field"><label for="h-why">Why do you want to host a player? (optional)</label><textarea id="h-why" name="why_host"></textarea></div>
+      <div class="field"><label for="h-heard">How did you hear about RKC? (optional)</label><input id="h-heard" name="heard_about"></div>
+    {% endcall %}
+  </div>
+</section>
