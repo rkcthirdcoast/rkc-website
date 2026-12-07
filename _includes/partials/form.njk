@@ -19,6 +19,8 @@
   <input type="hidden" name="form" value="{{ name }}">
   {#- Spam trap: people never see or fill this field. -#}
   <div hidden><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label></div>
+  {#- Spam check: site.js puts the seconds the page was open in here when the form is sent. -#}
+  <input type="hidden" name="_t" value="">
   {{ caller() }}
   {%- if not live %}
   <p class="field__error" role="note">This form isn't switched on yet.{% if settings.contact_email %} Email <a href="mailto:{{ settings.contact_email }}">{{ settings.contact_email }}</a> instead.{% endif %}</p>
