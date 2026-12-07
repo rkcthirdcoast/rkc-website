@@ -57,6 +57,17 @@
     f.addEventListener("submit", function (e) { e.preventDefault(); });
   });
 
+  // Spam check: when a live form is sent, record how many seconds the page was open.
+  // Bots fill a form in a second or two; people take longer. The form service holds very fast
+  // or untimed submissions in its "Held" tab instead of emailing them.
+  // Registered before the background sender below, so the value is in place when it reads the form.
+  document.querySelectorAll("form[data-form]:not([data-offline])").forEach(function (f) {
+    f.addEventListener("submit", function () {
+      var t = f.querySelector('input[name="_t"]');
+      if (t && window.performance) t.value = String(Math.round(performance.now() / 1000));
+    });
+  });
+
   // Live forms send in the background and show the result on the page.
   // Without this script the form still posts, and the form service shows a plain thank-you.
   document.querySelectorAll("form[data-form]:not([data-offline])").forEach(function (f) {
