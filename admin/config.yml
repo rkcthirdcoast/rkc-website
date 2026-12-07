@@ -385,7 +385,7 @@ singletons:
             widget: list
             required: false
             field: { name: perk, label: Perk, widget: string }
-            hint: One line each, e.g. "Two season tickets". Leave empty to hide the list.
+            hint: One line each, e.g. "Season tickets for everyone in your household". Leave empty to hide the list.
           - name: contact_email
             label: Questions email (optional)
             widget: string
