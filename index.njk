@@ -90,10 +90,12 @@ signupInPage: true
         {%- set fv = settings.featured_video %}
         {%- if fv and fv.file %}
         <a class="thumb-link" href="/teams/#pro-video">{% if fv.thumbnail %}<img src="{{ fv.thumbnail }}" alt="" width="64" height="64" loading="lazy">{% endif %}<span>Watch: {{ fv.player }}{% if fv.player %}, {% endif %}from RKC to the pros</span></a>
-        {%- endif %}</div>
-      <div class="pillar"><h3>The community</h3><p>Volunteers and local businesses run matchday at Pritchard Park. Want in? Work a match with us, or put your business in front of the crowd. Students can <a href="/get-involved/#internships">intern with the club</a>.</p>
-        <div class="btn-row"><a class="btn btn--secondary" href="/get-involved/#volunteer">Volunteer at a Match</a><a class="btn btn--secondary" href="/partners/">Become a Partner</a></div></div>
-      <div class="pillar"><h3>The lake</h3><p>Lake Michigan defines this region, so looking after it is part of the job. <a href="/get-involved/#cleanups">Join a monthly cleanup</a> at Eichelman Park in Kenosha. Lake Fact Friday keeps the lake in front of fans all year.</p></div>
+        {%- endif %}
+        <div class="btn-row pillar__foot"><a class="btn btn--secondary" href="/club/#pathway-h">Meet the Pro Alumni</a></div></div>
+      <div class="pillar"><h3>The community</h3><p>Volunteers and local businesses run matchday at Pritchard Park. Want in? Work a match with us, or <a href="/partners/">put your business in front of the crowd</a>. Students can <a href="/get-involved/#internships">intern with the club</a>.</p>
+        <div class="btn-row pillar__foot"><a class="btn btn--secondary" href="/get-involved/#volunteer">Volunteer at a Match</a></div></div>
+      <div class="pillar"><h3>The lake</h3><p>Lake Michigan defines this region, so looking after it is part of the job. Join a monthly cleanup at Eichelman Park in Kenosha. Lake Fact Friday keeps the lake in front of fans all year.</p>
+        <div class="btn-row pillar__foot"><a class="btn btn--secondary" href="/get-involved/#cleanups">Join a Cleanup</a></div></div>
     </div>
     <div class="btn-row section__foot"><a class="btn btn--secondary" href="/club/">About the Club</a></div>
   </div>
