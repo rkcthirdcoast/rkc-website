@@ -30,7 +30,7 @@ signupInPage: true
     {%- endif %}
     <div class="fixture-list" id="fixtures">
       {%- if not coming.length %}
-      <p class="match__venue">We post the schedule here as soon as the leagues release it. <a href="#updates">Sign up for email</a> to hear first.</p>
+      <p class="match__venue">You'll see the schedule here the day the leagues release it. <a href="#updates">Sign up for email</a> to hear first.</p>
       {%- endif %}
       {#- Upcoming first, soonest first. Then results, newest first. -#}
       {%- for m in coming %}{{ fixtureRow(m) }}{% endfor %}
