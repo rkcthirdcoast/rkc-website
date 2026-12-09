@@ -286,13 +286,14 @@ body::before {   /* paints the phone's status-bar band in the header color */
 .team-card:hover { color: var(--paper); }
 .team-card__name { font-size: var(--fs-xl); font-weight: 700; line-height: 1.15; }
 .team-card .label--quiet { color: var(--ash); }
+.team-card__sub { font-size: var(--fs-sm); color: var(--ash); }   /* one plain line on what the league is, for newcomers */
 .team-card::after {   /* league stripe */
   content: ""; position: absolute; left: 0; right: 0; top: 0; height: 4px; background: var(--red);
   transform: scaleX(0); transform-origin: left; transition: transform .2s;
 }
 .team-card:hover::after, .team-card:focus-visible::after { transform: scaleX(1); }
 .team-card__logo { justify-self: end; align-self: start; width: auto; height: 56px; max-width: 40%; object-fit: contain; object-position: right top; }   /* league logo, top right; the card grows so it never covers the text */
-.team-card:has(.team-card__logo) { grid-template-rows: 1fr auto auto auto; align-content: stretch; }
+.team-card:has(.team-card__logo) { grid-template-rows: 1fr auto auto auto; grid-auto-rows: auto; align-content: stretch; }
 .team-card__logo--lg { height: 80px; }   /* round badges, so they match the rectangular logos */
 
 /* ---------- Pillars ---------- */
