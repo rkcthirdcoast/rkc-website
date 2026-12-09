@@ -10,6 +10,7 @@ export default [
     },
     logo: { src: "/images/leagues/usl2.webp", width: 93, height: 56 },
     playForm: "/play/#men",
+    summary: "Men's summer league for top college players",
     intro:
       "Our men's team plays in USL League Two, the national summer league for college and pre-professional players. Players keep their college eligibility and spend June and July in matches that get noticed.",
   },
@@ -23,6 +24,7 @@ export default [
     },
     logo: { src: "/images/leagues/uslw.webp", width: 96, height: 56 },
     playForm: "/play/#women",
+    summary: "Women's summer league for top college players",
     intro:
       "Our women's team plays in the USL W League, the pre-professional summer league for women's soccer. The roster mixes local players with college talent from across the country, and the standard is the same as the men's side.",
   },
@@ -33,6 +35,7 @@ export default [
     logo: { src: "/images/leagues/mwpl.webp", width: 80, height: 80, large: true },
     playForm: "/play/#men",
     // Division confirmed by Tim, 2026-10-23.
+    summary: "Men's regional league, Heartland Conference Division 1",
     intro:
       "Our MWPL side plays in the Heartland Conference – Division 1 of the Midwest Premier League. It gives more players real minutes under the same club standards and coaching as our USL teams.",
   },
