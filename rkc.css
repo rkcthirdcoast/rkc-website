@@ -306,7 +306,8 @@ body::before {   /* paints the phone's status-bar band in the header color */
 .thumb-link:hover { color: var(--red); }
 .section--ink .thumb-link { color: var(--paper); }   /* video link stays readable on the black band */
 .section--ink .thumb-link:hover { color: var(--paper); text-decoration: underline; }
-.pillar { display: grid; align-content: start; gap: var(--s2); padding-top: var(--s4); border-top: 2px solid var(--ink); }   /* start: pillars in one row keep their text at the same height */
+.pillar { display: flex; flex-direction: column; gap: var(--s2); padding-top: var(--s4); border-top: 2px solid var(--ink); }   /* text sits under the heading; pillars in one row share a height */
+.pillar__foot { margin-top: auto; padding-top: var(--s2); }   /* button row pinned to the bottom, so pillar buttons line up across a row */
 .section--ink .pillar { border-top-color: var(--paper); }
 .pillar h3 { font-size: var(--fs-lg); }
 .pillar p { color: var(--stone); font-size: var(--fs-sm); }
