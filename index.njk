@@ -39,7 +39,8 @@ signupInPage: true
     <img class="hero__crest" src="/images/brand/rkc-crest.svg" alt="" width="200" height="300">
     <p class="label label--quiet">Racine · Kenosha · Lake Michigan</p>
     <h1>Soccer on the Third Coast</h1>
-    <p class="hero__sub">Three teams, one home ground in Racine. Summer nights at Pritchard Park, with players chasing the next level.</p>
+    {%- set proCount = (players | alumniList).length %}
+    <p class="hero__sub">Top college players spend their summers in Racine playing for a shot at a pro contract.{% if proCount %} {{ proCount }} have signed one.{% endif %} Come watch the next one at Pritchard Park.</p>
     {% include "partials/hero-buttons.njk" %}
   </div>
 </section>
@@ -70,7 +71,7 @@ signupInPage: true
     <div class="section__head"><h2 id="teams-h">Three teams, one club</h2></div>
     <div class="grid grid--3">
       {%- for t in teams %}
-      <a class="team-card" href="/teams/{{ t.code }}/">{% if t.logo %}<img class="team-card__logo{% if t.logo.large %} team-card__logo--lg{% endif %}" src="{{ t.logo.src }}" alt="" width="{{ t.logo.width }}" height="{{ t.logo.height }}" loading="lazy">{% endif %}<span class="label label--quiet">{{ t.code | teamLabel }}</span><span class="team-card__name">{{ t.code | rkcName }}</span><span class="label">Meet the Squad</span></a>
+      <a class="team-card" href="/teams/{{ t.code }}/">{% if t.logo %}<img class="team-card__logo{% if t.logo.large %} team-card__logo--lg{% endif %}" src="{{ t.logo.src }}" alt="" width="{{ t.logo.width }}" height="{{ t.logo.height }}" loading="lazy">{% endif %}<span class="label label--quiet">{{ t.code | teamLabel }}</span><span class="team-card__name">{{ t.code | rkcName }}</span>{% if t.summary %}<span class="team-card__sub">{{ t.summary }}</span>{% endif %}<span class="label">Meet the Squad</span></a>
       {%- endfor %}
     </div>
   </div>
@@ -85,13 +86,14 @@ signupInPage: true
     <div class="section__head"><h2 id="why-h">Why RKC</h2></div>
     <div class="grid grid--3">
       {#- Alumni leagues match the Press boilerplate: confirmed by Tim, 2026-12-02. -#}
-      <div class="pillar"><h3>The pathway</h3><p>College players spend their summer here competing for a shot at the next level. {% set proCount = (players | alumniList).length %}<a href="/club/#pathway-h">{% if proCount %}{{ proCount }} RKC alumni{% else %}RKC alumni{% endif %}</a> have gone on to contracts in MLS, MLS NEXT Pro and USL League One.</p>
+      <div class="pillar"><h3>The pathway</h3><p><a href="/club/#pathway-h">{% if proCount %}{{ proCount }} RKC alumni{% else %}RKC alumni{% endif %}</a> have signed with clubs in MLS, MLS NEXT Pro and USL League One.</p>
         {%- set fv = settings.featured_video %}
         {%- if fv and fv.file %}
         <a class="thumb-link" href="/teams/#pro-video">{% if fv.thumbnail %}<img src="{{ fv.thumbnail }}" alt="" width="64" height="64" loading="lazy">{% endif %}<span>Watch: {{ fv.player }}{% if fv.player %}, {% endif %}from RKC to the pros</span></a>
         {%- endif %}</div>
-      <div class="pillar"><h3>The community</h3><p>Clubs at this level don't run on big budgets. They run on volunteers, interns, local businesses and fans who keep showing up.</p></div>
-      <div class="pillar"><h3>The lake</h3><p>Lake Michigan defines this region, so looking after it is part of the job. We run monthly cleanups at Eichelman Park in Kenosha, and Lake Fact Friday keeps the lake in front of fans year-round.</p></div>
+      <div class="pillar"><h3>The community</h3><p>Volunteers and local businesses run matchday at Pritchard Park. Want in? Work a match with us, or put your business in front of the crowd. Students can <a href="/get-involved/#internships">intern with the club</a>.</p>
+        <div class="btn-row"><a class="btn btn--secondary" href="/get-involved/#volunteer">Volunteer at a Match</a><a class="btn btn--secondary" href="/partners/">Become a Partner</a></div></div>
+      <div class="pillar"><h3>The lake</h3><p>Lake Michigan defines this region, so looking after it is part of the job. <a href="/get-involved/#cleanups">Join a monthly cleanup</a> at Eichelman Park in Kenosha. Lake Fact Friday keeps the lake in front of fans all year.</p></div>
     </div>
     <div class="btn-row section__foot"><a class="btn btn--secondary" href="/club/">About the Club</a></div>
   </div>
@@ -120,7 +122,7 @@ signupInPage: true
 {%- if strip.length %}
 <section class="section" aria-labelledby="partners-h">
   <div class="wrap">
-    <div class="section__head"><h2 id="partners-h">Our partners</h2><a class="btn btn--secondary btn--small" href="/partners/">Become a Partner</a></div>
+    <div class="section__head"><h2 id="partners-h">Local businesses behind RKC</h2><a class="btn btn--secondary btn--small" href="/partners/">Become a Partner</a></div>
     <div class="partners">
       {%- for p in strip %}
       <a class="partner" href="{{ p.website or '/partners/' }}"><img src="{{ p.logo }}" alt="{{ p.name }}" loading="lazy"></a>
