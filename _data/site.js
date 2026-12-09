@@ -6,6 +6,8 @@ export default {
   // Tim, 2026-10-23. Switch to shop.rkcthirdcoast.com if that subdomain is connected later.
   shop: "https://rkcthirdcoast.myshopify.com/",
   instagram: "https://www.instagram.com/rkcthirdcoast/",
+  // Tim, 2026-12-09
+  youtube: "https://www.youtube.com/@rkcthirdcoast",
   // RKC organizes its own lake cleanups; dates and sign-up live on Get Involved
   cleanup: "/get-involved/#cleanups",
   stadium: {
