@@ -304,7 +304,9 @@ body::before {   /* paints the phone's status-bar band in the header color */
 .thumb-link { display: flex; align-items: center; gap: var(--s3); min-height: 44px; font-weight: 600; font-size: var(--fs-sm); color: var(--ink); text-decoration: none; }
 .thumb-link img { flex: none; width: 64px; height: 64px; object-fit: cover; border-radius: var(--radius); }
 .thumb-link:hover { color: var(--red); }
-.pillar { display: grid; gap: var(--s2); padding-top: var(--s4); border-top: 2px solid var(--ink); }
+.section--ink .thumb-link { color: var(--paper); }   /* video link stays readable on the black band */
+.section--ink .thumb-link:hover { color: var(--paper); text-decoration: underline; }
+.pillar { display: grid; align-content: start; gap: var(--s2); padding-top: var(--s4); border-top: 2px solid var(--ink); }   /* start: pillars in one row keep their text at the same height */
 .section--ink .pillar { border-top-color: var(--paper); }
 .pillar h3 { font-size: var(--fs-lg); }
 .pillar p { color: var(--stone); font-size: var(--fs-sm); }
