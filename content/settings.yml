@@ -45,3 +45,6 @@ host_family:
     - Season tickets for everyone in your household
     - Host family merch
     - Invitations to team events
+sponsorship_packages:
+  file: /images/uploads/rkc-2027-sponsorship-packages.pdf
+  name: 2027 Sponsorship Packages
