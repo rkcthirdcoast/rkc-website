@@ -68,6 +68,16 @@
     });
   });
 
+  // Spam check: load Cloudflare Turnstile once if any form on the page uses it.
+  // Its script isn't version-pinned: Cloudflare doesn't allow copying or pinning it, so it is the one
+  // outside script loaded without an integrity hash (allowed in _headers, approved by Tim 2026-12-20).
+  if (document.querySelector(".cf-turnstile")) {
+    var ts = document.createElement("script");
+    ts.src = "https://challenges.cloudflare.com/turnstile/v0/api.js";
+    ts.async = true;
+    document.head.appendChild(ts);
+  }
+
   // Live forms send in the background and show the result on the page.
   // Without this script the form still posts, and the form service shows a plain thank-you.
   document.querySelectorAll("form[data-form]:not([data-offline])").forEach(function (f) {
@@ -93,6 +103,9 @@
           status.textContent = status.dataset.error;
         })
         .then(function () {
+          // A Turnstile pass works once, so get a fresh one for the next send.
+          var widget = f.querySelector(".cf-turnstile");
+          if (widget && window.turnstile) window.turnstile.reset(widget);
           status.hidden = false;
           button.disabled = false;
           status.focus();
