@@ -52,6 +52,15 @@ permalink: /partners/
     <h2 id="become-h">Put your name on summer soccer in Racine</h2>
     <p class="prose">We build each partnership around what you're after, whether that's matchday visibility, a theme night, a lake cleanup with your staff, or a group outing for clients. Tell us what you want out of it and we'll come back with ideas.</p>
     <p class="prose">What's available: jersey and training kit, theme nights, social content, fan area and kids' activities, community and lake cleanup events, hospitality and group outings.</p>
+    {%- set pkg = settings.sponsorship_packages %}
+    {%- if pkg and pkg.file %}
+    <p class="prose">Our packages show what a partnership can look like, with example prices. We'll build yours with you.</p>
+    <div class="btn-row">
+      <a class="btn btn--primary" href="{{ pkg.file }}" type="application/pdf">View the {{ pkg.name or "Sponsorship Packages" }} (PDF)</a>
+      <a class="btn btn--secondary" href="/contact/?topic=partnerships">Talk to Us About Partnering</a>
+    </div>
+    {%- else %}
     <div class="btn-row"><a class="btn btn--primary" href="/contact/?topic=partnerships">Request the Partnership Deck</a></div>
+    {%- endif %}
   </div>
 </section>

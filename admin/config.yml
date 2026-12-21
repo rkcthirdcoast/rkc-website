@@ -330,6 +330,15 @@ singletons:
         default: offseason
         hint: Offseason the day after the last home match. In season the day the fixture list is entered.
       - { name: season_label, label: Current season label, widget: string, hint: 'e.g. "2027 season"' }
+      - name: sponsorship_packages
+        label: Sponsorship packages PDF (Partners page)
+        widget: object
+        required: false
+        collapsed: true
+        hint: Shows a button on /partners/ that opens the PDF. Clear the file to hide the button.
+        fields:
+          - { name: file, label: PDF file (under 5 MB), widget: file, required: false }
+          - { name: name, label: Name on the button, widget: string, required: false, hint: 'e.g. "2027 Sponsorship Packages". The button reads "View the 2027 Sponsorship Packages (PDF)".' }
       - name: home_hero_photo
         label: Home page top photo
         widget: image
