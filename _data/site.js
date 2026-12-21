@@ -22,7 +22,12 @@ export default {
   // Where the site's forms send. Empty = forms show as "not switched on yet" and can't be submitted.
   // Google Apps Script web app "RKC Website Forms" in tim.gallion.rkc@gmail.com: saves each form to the
   // RKC Website Forms Sheet (one tab per form) and emails tim@rkcthirdcoast.com. Who gets emailed is set in the script.
-  forms: { endpoint: "https://script.google.com/macros/s/AKfycbyYRhHqpj6pzcblFCPOsvLbq1SeQyawPmLgEdFnmbS60CscP8vomvgfkGrnD6gtKwgSzg/exec" },
+  forms: {
+    endpoint: "https://script.google.com/macros/s/AKfycbyYRhHqpj6pzcblFCPOsvLbq1SeQyawPmLgEdFnmbS60CscP8vomvgfkGrnD6gtKwgSzg/exec",
+    // Cloudflare Turnstile site key, widget "RKC website forms" (public; the secret key lives only in the form script's Script Properties).
+    // Empty = no Turnstile check on the forms.
+    turnstile: "0x4AAAAAAG5xuCh3ejAE2iIU",
+  },
   // Until launch, ask search engines not to index the preview addresses.
   prelaunch: false,
   nav: [
