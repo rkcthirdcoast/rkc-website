@@ -39,7 +39,7 @@ Where the two disagree, the scope doc wins. Where this file and the brief disagr
 
 ## Security rules
 
-- Pages load files only from this site. Anything from another website (a map, video, widget, font, analytics) must be added to the Content-Security-Policy in `_headers` in the same pull request, or the browser blocks it. Ask Tim before adding any outside service.
+- Pages load files only from this site. The one approved outside service is Cloudflare Turnstile (`challenges.cloudflare.com`), the forms' spam check. Cloudflare doesn't allow its script to be pinned, so it is the only outside script without an `integrity` hash (Tim, 2026-12-20). Anything else from another website (a map, video, widget, font, analytics) must be added to the Content-Security-Policy in `_headers` in the same pull request, or the browser blocks it. Ask Tim before adding any outside service.
 - No inline `<script>` blocks or `onclick=` handlers; all script goes in `site.js`.
 - Any outside script (like the Sveltia CMS script in `admin/index.html`) is pinned to an exact version with an `integrity` hash. Update both together.
 - News posts are Markdown only. Raw HTML in a post is shown as text, never run.
@@ -61,7 +61,7 @@ Where the two disagree, the scope doc wins. Where this file and the brief disagr
 
 ```
 rkc.css            the only stylesheet
-site.js            the only script: mobile menu and filter chips. Pages must work without it
+site.js            the only script: mobile menu, filter chips, form sending and the Turnstile loader. Pages must work without it
 fonts/             self-hosted Poppins 400/600/700 (OFL license included)
 style-sample.html  approved component sample (rkc.css v0.1); reference only
 CLAUDE.md          this file
@@ -93,7 +93,7 @@ _site/             build output; never committed
 - News post text is never run through Nunjucks, so `{{` in a post is safe.
 - Pages are built when something merges, not live. "Next match" is decided at build time.
 - `site.prelaunch` in `_data/site.js` adds `noindex` to every page. Set it to `false` at cutover.
-- Every form uses `partials/form.njk` and posts to `site.forms.endpoint`: the Google Apps Script web app "RKC Website Forms" in tim.gallion.rkc@gmail.com. It saves each submission to the RKC Website Forms Sheet (one tab per form) and emails the people listed in the script's ROUTES. Field `name`s become the Sheet columns, so keep them stable. With `site.js`, forms send in the background and show the thank-you on the page. If `endpoint` is empty, forms show "not switched on yet" and can't submit. Spam checks: a hidden trap field (`website`) that people never fill, and a hidden `_t` field that `site.js` fills with the seconds the page was open. The script quietly drops trap hits and saves too-fast, untimed or sales-pitch submissions to a "Held" tab without emailing them. Keep both fields in `form.njk`.
+- Every form uses `partials/form.njk` and posts to `site.forms.endpoint`: the Google Apps Script web app "RKC Website Forms" in tim.gallion.rkc@gmail.com. It saves each submission to the RKC Website Forms Sheet (one tab per form) and emails the people listed in the script's ROUTES. Field `name`s become the Sheet columns, so keep them stable. With `site.js`, forms send in the background and show the thank-you on the page. If `endpoint` is empty, forms show "not switched on yet" and can't submit. Spam checks: a hidden trap field (`website`) that people never fill, a hidden `_t` field that `site.js` fills with the seconds the page was open, and Cloudflare Turnstile (widget "RKC website forms"; public site key in `site.forms.turnstile`, secret key only in the script's Script Properties as `TURNSTILE_SECRET`). The script quietly drops trap hits. It saves these to a "Held" tab without emailing them: too-fast or untimed submissions, sales pitches, placeholder emails (test@, example.com), 555-01xx phone numbers, link-only messages, 3+ links, no valid Turnstile pass, and anything past 15 submissions in 10 minutes. Keep the trap, `_t` and Turnstile pieces in `form.njk`.
 - Facts the brief marks VERIFY stay out of the pages (a `{#- Brief VERIFY ... -#}` comment marks each spot) until Tim confirms them.
 
 Pages and `_redirects` are added as the build proceeds; update this section when they are.
