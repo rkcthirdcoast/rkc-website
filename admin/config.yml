@@ -381,8 +381,8 @@ singletons:
         required: false
         pattern: ['^https://', 'Must be a full link starting with https://']
         hint: The embed link for the donation form, from Zeffy. Leave blank to hide the form.
-      - name: first_262
-        label: First 262
+      - name: fan_group
+        label: Fan group
         widget: object
         required: false
         collapsed: true
