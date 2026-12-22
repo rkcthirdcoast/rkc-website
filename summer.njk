@@ -1,0 +1,36 @@
+---
+layout: layouts/base.njk
+title: Got Plans This Summer?
+description: Get RKC Third Coast FC's home schedule by email. Live soccer at Pritchard Park in Racine.
+permalink: /summer/
+showBottomBar: false
+signupInPage: true
+---
+{%- from "partials/form.njk" import siteForm with context -%}
+{#- Window poster QR code points here: keep the address /summer/.
+    Posts as the "updates" form, so it lands in the "Updates" tab and the form script needs no change.
+    Every row has "Summer poster: Racine County", "Kenosha County" or "Somewhere else" in the interests column.
+    The offer line lives in Club settings > Summer poster offer. Empty it to end the offer. -#}
+{%- set offer = settings.summer_offer -%}
+<section class="section">
+  <div class="wrap split">
+    <div class="stack">
+      <h1>Got plans this summer?</h1>
+      <div class="prose">
+        <p>Come see RKC Third Coast FC play soccer at Pritchard Park in Racine. Men's and women's teams, all summer.</p>
+        <p>Leave your email and we'll send the home schedule as soon as it's out{% if offer %}, along with {{ offer }}{% endif %}.</p>
+      </div>
+    </div>
+    {% call siteForm("updates", "Send Me the Schedule", "summer-form", "You're on the list. We'll email you when the home schedule is out.") %}
+      <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required></div>
+      <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" required></div>
+      <fieldset class="choices"><legend>Where do you live?</legend>
+        <label class="choice"><input type="radio" name="interests" value="Summer poster: Racine County" required>Racine County</label>
+        <label class="choice"><input type="radio" name="interests" value="Summer poster: Kenosha County" required>Kenosha County</label>
+        <label class="choice"><input type="radio" name="interests" value="Summer poster: Somewhere else" required>Somewhere else</label>
+      </fieldset>
+      <label class="choice"><input type="checkbox" name="interests" value="Summer poster: wants to help">I'd like to help on matchdays or at events</label>
+      <p class="match__venue">We'll email you about RKC matches and tickets. Under 18? Ask a parent to sign up.</p>
+    {% endcall %}
+  </div>
+</section>
