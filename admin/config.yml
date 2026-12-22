@@ -381,6 +381,11 @@ singletons:
         required: false
         pattern: ['^https://', 'Must be a full link starting with https://']
         hint: The embed link for the donation form, from Zeffy. Leave blank to hide the form.
+      - name: summer_offer
+        label: Summer poster offer
+        widget: string
+        required: false
+        hint: Finishes the sentence "We'll send the home schedule, along with ..." on /summer/. Leave blank to end the offer.
       - name: host_family
         label: Host families
         widget: object
