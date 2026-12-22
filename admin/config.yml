@@ -386,10 +386,9 @@ singletons:
         widget: object
         required: false
         collapsed: true
-        hint: Sign-up counts shown on /262/. Hidden while both are 0.
+        hint: Sign-up count shown on /262/. Hidden while it is 0.
         fields:
-          - { name: racine, label: Racine side signed up, widget: number, value_type: int, min: 0, default: 0, required: false }
-          - { name: kenosha, label: Kenosha side signed up, widget: number, value_type: int, min: 0, default: 0, required: false }
+          - { name: count, label: Fans signed up, widget: number, value_type: int, min: 0, default: 0, required: false }
       - name: host_family
         label: Host families
         widget: object
