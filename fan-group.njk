@@ -1,0 +1,54 @@
+---
+layout: layouts/base.njk
+title: Join the Fan Group
+description: Join the new fan group for RKC Third Coast FC in Racine and Kenosha. Free, with your own fan number.
+permalink: /262/
+showBottomBar: false
+signupInPage: true
+---
+{%- from "partials/form.njk" import siteForm with context -%}
+{#- Fan group sign-up (window poster QR code points here: keep the address /262/).
+    Posts as the "updates" form, so it lands in the "Updates" tab and the form script needs no change.
+    Every fan group row has "Fan group: Racine County", "Kenosha County" or "Somewhere else" in the interests column.
+    The count lives in Club settings > Fan group and stays hidden while it is 0. -#}
+{%- set f = settings.fan_group or {} -%}
+{%- set count = f.count or 0 -%}
+<section class="section">
+  <div class="wrap split">
+    <div class="stack">
+      <h1>Join the new fan group</h1>
+      <div class="prose">
+        <p>262 is the area code Racine and Kenosha share. It's also a formation: 2&#8288;-&#8288;6&#8288;-&#8288;2, ten players on the field. RKC has the players. We want 262 people singing behind them.</p>
+        <p>It's free. You get your own number, a sticker and a vote on what the fan group is called.</p>
+      </div>
+      {%- if count > 0 %}
+      <dl class="facts">
+        <div><dt>Fans signed up</dt><dd class="num">{{ count }}</dd></div>
+        <div><dt>Spots left</dt><dd class="num">{{ [262 - count, 0] | sort | last }}</dd></div>
+      </dl>
+      {%- endif %}
+    </div>
+    {% call siteForm("updates", "Claim My Number", "fan-group-form", "You're in. We'll email your number and what happens next.") %}
+      <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required></div>
+      <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" required></div>
+      <fieldset class="choices"><legend>Where do you live?</legend>
+        <label class="choice"><input type="radio" name="interests" value="Fan group: Racine County" required>Racine County</label>
+        <label class="choice"><input type="radio" name="interests" value="Fan group: Kenosha County" required>Kenosha County</label>
+        <label class="choice"><input type="radio" name="interests" value="Fan group: Somewhere else" required>Somewhere else</label>
+      </fieldset>
+      <label class="choice"><input type="checkbox" name="interests" value="Fan group: wants to help">I'd like to help on matchdays or at events</label>
+      <p class="match__venue">We'll email you about the fan group, matches and tickets. Under 18? Ask a parent to sign up.</p>
+    {% endcall %}
+  </div>
+</section>
+
+<section class="section section--mist" aria-labelledby="how-h">
+  <div class="wrap stack">
+    <h2 id="how-h">How it works</h2>
+    <div class="grid grid--3">
+      <div class="pillar"><h3>Get your number</h3><p>We email you a fan number from 1 to 262. Nobody else gets the same one.</p></div>
+      <div class="pillar"><h3>Name the group</h3><p>The fans choose the name and pick the captains. The club stays out of the way.</p></div>
+      <div class="pillar"><h3>Walk in together</h3><p>On opening night, the 262 walk into Pritchard Park as one group.</p></div>
+    </div>
+  </div>
+</section>

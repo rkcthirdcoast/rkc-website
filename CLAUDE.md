@@ -55,6 +55,7 @@ Where the two disagree, the scope doc wins. Where this file and the brief disagr
 - Don't call the MWPL team a reserve or second team.
 - Player interest forms live at `/play`: one form for men (USL League Two and MWPL), one for women (USL W League).
 - The host family interest form lives at `/host` (form name `host-family`, Sheet tab "Host families"). Get Involved links to it.
+- The fan group sign-up lives at `/262/` (the printed window posters point there, so never change the address). It posts as the `updates` form; its rows carry "Fan group: ..." in the `interests` column.
 - Copy follows the club voice: plain, direct, local, specific. No hype words, no "not X, it's Y" constructions.
 
 ## File layout

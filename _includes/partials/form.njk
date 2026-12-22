@@ -1,9 +1,10 @@
 {#-
   Shared form wrapper. Every site form posts to site.forms.endpoint with a hidden "form" name.
   Until an endpoint is set, the form shows a notice and its button is disabled.
+  thanksText (optional) replaces the thank-you for one page.
   Usage: {% call siteForm("contact", "Send Message") %} ...fields... {% endcall %}
 -#}
-{% macro siteForm(name, submitLabel, id) %}
+{% macro siteForm(name, submitLabel, id, thanksText) %}
 {%- set live = site.forms.endpoint -%}
 {%- set thanksBy = {
   "player-men": "Thanks. The men's staff has your form and will reach out if there's a fit.",
@@ -14,7 +15,7 @@
   "updates": "Thanks, you're signed up. Watch your inbox for the schedule and ticket news.",
   "host-family": "Thanks for raising your hand. We'll be in touch before the season with next steps, including meeting your player before move-in."
 } -%}
-{%- set thanks = thanksBy[name] -%}
+{%- set thanks = thanksText or thanksBy[name] -%}
 <form class="form" id="{{ id or (name + '-form') }}" method="post" action="{{ site.forms.endpoint or '#' }}" data-form="{{ name }}"{% if thanks %} data-thanks="{{ thanks }}"{% endif %}{% if not live %} data-offline{% endif %}>
   <input type="hidden" name="form" value="{{ name }}">
   {#- Spam trap: people never see or fill this field. -#}
