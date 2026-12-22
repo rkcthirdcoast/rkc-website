@@ -381,6 +381,15 @@ singletons:
         required: false
         pattern: ['^https://', 'Must be a full link starting with https://']
         hint: The embed link for the donation form, from Zeffy. Leave blank to hide the form.
+      - name: first_262
+        label: First 262
+        widget: object
+        required: false
+        collapsed: true
+        hint: Sign-up counts shown on /262/. Hidden while both are 0.
+        fields:
+          - { name: racine, label: Racine side signed up, widget: number, value_type: int, min: 0, default: 0, required: false }
+          - { name: kenosha, label: Kenosha side signed up, widget: number, value_type: int, min: 0, default: 0, required: false }
       - name: host_family
         label: Host families
         widget: object

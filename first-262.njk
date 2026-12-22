@@ -1,0 +1,55 @@
+---
+layout: layouts/base.njk
+title: The First 262
+description: Be one of the first 262 fans of RKC Third Coast FC, the soccer club for Racine and Kenosha. Free to join.
+permalink: /262/
+showBottomBar: false
+signupInPage: true
+---
+{%- from "partials/form.njk" import siteForm with context -%}
+{#- First 262 fan sign-up (window poster QR code points here: keep the address /262/).
+    Posts as the "updates" form, so it lands in the "Updates" tab and the form script needs no change.
+    Every First 262 row has "First 262: Racine side" or "First 262: Kenosha side" in the interests column.
+    Counts live in Club settings > First 262 and stay hidden while both are 0. -#}
+{%- set f = settings.first_262 or {} -%}
+{%- set racine = f.racine or 0 -%}
+{%- set kenosha = f.kenosha or 0 -%}
+<section class="section">
+  <div class="wrap split">
+    <div class="stack">
+      <h1>Be one of our first 262 fans</h1>
+      <div class="prose">
+        <p>262 is the area code Racine and Kenosha share. It's also a formation: 2&#8288;-&#8288;6&#8288;-&#8288;2, ten players on the field. We're looking for 262 people to stand behind them.</p>
+        <p>It's free. You get your own number, a sticker and a vote on what the fan group is called.</p>
+      </div>
+      {%- if racine + kenosha > 0 %}
+      <dl class="facts">
+        <div><dt>Racine side</dt><dd class="num">{{ racine }}</dd></div>
+        <div><dt>Kenosha side</dt><dd class="num">{{ kenosha }}</dd></div>
+        <div><dt>Spots left</dt><dd class="num">{{ [262 - racine - kenosha, 0] | sort | last }}</dd></div>
+      </dl>
+      {%- endif %}
+    </div>
+    {% call siteForm("updates", "Claim My Number", "first-262-form", "You're in. We'll email your number and what happens next.") %}
+      <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required></div>
+      <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" required></div>
+      <fieldset class="choices"><legend>Which side are you on?</legend>
+        <label class="choice"><input type="radio" name="interests" value="First 262: Racine side" required>Racine side</label>
+        <label class="choice"><input type="radio" name="interests" value="First 262: Kenosha side" required>Kenosha side</label>
+      </fieldset>
+      <label class="choice"><input type="checkbox" name="interests" value="First 262: wants to help">I'd like to help on matchdays or at events</label>
+      <p class="match__venue">We'll email you about the First 262, matches and tickets. Under 18? Ask a parent to sign up.</p>
+    {% endcall %}
+  </div>
+</section>
+
+<section class="section section--mist" aria-labelledby="how-h">
+  <div class="wrap stack">
+    <h2 id="how-h">How it works</h2>
+    <div class="grid grid--3">
+      <div class="pillar"><h3>Pick a side</h3><p>Racine or Kenosha. County Highway KR is the line. Live somewhere else? Pick the one you'd rather see win.</p></div>
+      <div class="pillar"><h3>Win the KR Cup</h3><p>The side with more people signed up on opening night takes the trophy. It's a kringle pan.</p></div>
+      <div class="pillar"><h3>Name the group</h3><p>The fans choose the name and pick the captains. The club stays out of the way.</p></div>
+    </div>
+  </div>
+</section>
