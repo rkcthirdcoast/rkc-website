@@ -225,6 +225,7 @@ body::before {   /* paints the phone's status-bar band in the header color */
   padding: var(--s5);
 }
 .match--next { border-top: 4px solid var(--red); }
+.match--ticket { align-content: start; }   /* Tickets page: cards in a row match heights; spare space stays at the bottom */
 .match__meta { display: flex; flex-wrap: wrap; gap: var(--s1) var(--s3); }
 .match__when { font-weight: 700; font-size: var(--fs-lg); line-height: 1.25; }
 .match__teams { display: grid; gap: var(--s2); }
