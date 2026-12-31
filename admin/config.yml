@@ -495,7 +495,7 @@ singletons:
             label: Family four-pack on sale now
             widget: boolean
             default: false
-            hint: Shows the card on Tickets and a button on the home page. Turn off when the sale ends.
+            hint: Shows the card on the Tickets page. Turn off when the sale ends.
           - name: group_discounts
             label: Group discounts
             widget: list
