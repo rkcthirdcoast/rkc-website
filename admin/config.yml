@@ -435,6 +435,16 @@ singletons:
             required: false
             pattern: ['^https://', 'Must be a full link starting with https://']
             hint: Optional. If blank, Buy Tickets jumps to the list of home matches, each with its own link.
+          - name: single_match_photo
+            label: Single match card photo
+            widget: image
+            required: false
+            hint: Fills the spare space in the Single match card on computers and tablets. Hidden on phones. Keep the action near the middle, since the edges get cropped.
+          - name: single_match_photo_alt
+            label: Single match card photo description (alt text)
+            widget: string
+            required: false
+            hint: Required if you add a photo. What it shows, for people using screen readers.
           - { name: season_ticket_price, label: Season ticket ($), widget: number, value_type: float, required: false }
           - name: season_ticket_sale_price
             label: Season ticket sale price ($)

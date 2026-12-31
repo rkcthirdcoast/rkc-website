@@ -226,6 +226,7 @@ body::before {   /* paints the phone's status-bar band in the header color */
 }
 .match--next { border-top: 4px solid var(--red); }
 .match--ticket { align-content: start; }   /* Tickets page: cards in a row match heights; spare space stays at the bottom */
+.match__photo { display: none; }   /* phones: cards stack, so there's no spare space to fill */
 .match__meta { display: flex; flex-wrap: wrap; gap: var(--s1) var(--s3); }
 .match__when { font-weight: 700; font-size: var(--fs-lg); line-height: 1.25; }
 .match__teams { display: grid; gap: var(--s2); }
@@ -429,6 +430,8 @@ div.player__photo, div.news-card__img { border: 1px solid var(--line); }   /* em
 @media (min-width: 48em) {
   :root { --gutter: 32px; }
   .btn-row { display: flex; flex-wrap: wrap; }
+  .match--photo { display: flex; flex-direction: column; }
+  .match__photo { display: block; width: 100%; flex: 1 1 0; min-height: 180px; object-fit: cover; object-position: 57% 50%; border-radius: var(--radius); }   /* fills the card's spare height without making the row taller */
   .field-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .section--signup { padding-block: var(--s7); }
   .grid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }

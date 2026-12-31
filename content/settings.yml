@@ -17,6 +17,8 @@ tickets:
   adult_price: 10
   youth_price: 6
   free_under_age: 5
+  single_match_photo: /images/uploads/single-match-women.webp
+  single_match_photo_alt: "RKC women's number 4 drives forward on the ball with a Minnesota player chasing"
   season_ticket_price: 60
   season_ticket_sale_price: 45
   season_ticket_sale_label: Christmas sale
