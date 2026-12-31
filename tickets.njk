@@ -21,13 +21,16 @@ signupInPage: true
 {#- Single match and family four-pack swap places: in season single match comes first; in the offseason the family four-pack takes that spot (Tim, 2026-12-03). -#}
 {%- macro singleMatch() %}
     {%- if inSeason or t.adult_price or t.youth_price %}
-    <article class="match match--ticket">
+    <article class="match match--ticket{% if t.single_match_photo %} match--photo{% endif %}">
       <h2 class="match__when">Single match</h2>
       {%- if t.adult_price or t.youth_price %}
       <p>{% if t.adult_price %}Adults <strong>${{ t.adult_price }}</strong>{% endif %}{% if t.adult_price and t.youth_price %}, {% endif %}{% if t.youth_price %}kids under 12 <strong>${{ t.youth_price }}</strong>{% endif %}.{% if t.free_under_age %} Kids under {{ t.free_under_age }} get in free.{% endif %}</p>
       {%- endif %}
       {%- if t.single_match_link or homeGames.length %}
       <div class="btn-row"><a class="btn btn--primary" href="{{ t.single_match_link or '#home-matches' }}">Buy Tickets</a></div>
+      {%- endif %}
+      {%- if t.single_match_photo %}
+      <img class="match__photo" src="{{ t.single_match_photo }}" alt="{{ t.single_match_photo_alt }}" width="1200" height="896" loading="lazy">
       {%- endif %}
     </article>
     {%- endif %}
