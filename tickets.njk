@@ -11,10 +11,10 @@ signupInPage: true
 {%- set t = settings.tickets or {} -%}
 {%- set inSeason = settings.season_mode == "in_season" -%}
 {%- set homeGames = matches | upcoming | homeOnly -%}
-<section class="section">
+<section class="section section--intro">
   <div class="wrap stack">
     <h1>Tickets</h1>
-    <p class="hero__sub match__venue">A summer night at Pritchard Park, close enough to hear the players talk.</p>
+    <p class="intro__line">A summer night at Pritchard Park, close enough to hear the players talk.</p>
   </div>
 </section>
 
