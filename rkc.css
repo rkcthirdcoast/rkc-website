@@ -97,6 +97,8 @@ p { margin: 0; }
   padding-right: max(var(--gutter), env(safe-area-inset-right, 0px));
 }
 .section { padding-block: var(--s8); }
+.section--intro { padding-block: var(--s6); }   /* short page opener: title and one line */
+.intro__line { font-size: clamp(1.25rem, 1.05rem + 0.9vw, 1.75rem); line-height: 1.35; text-wrap: balance; }   /* 20–28px */
 .section--mist { background: var(--mist); }
 .section--ink { background: var(--ink); color: var(--paper); }
 .section__head {
